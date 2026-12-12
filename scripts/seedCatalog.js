@@ -1,20 +1,23 @@
-// Load data/catalog.json (3,500+ real Myntra products, built by
-// embedding-service/prepare_catalog.py) into MongoDB.
+// Load data/catalog.json.gz (14,000+ Myntra products, built by
+// embedding-service/prepare_catalog.py) into MongoDB. Replaces the products
+// collection; re-run embedding-service/build_index.py afterwards.
 //
 // Usage: npm run seed:catalog
+const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const mongoose = require('mongoose');
 require('dotenv').config({ path: path.join(__dirname, '..', 'config.env') });
 const Product = require('../models/Product');
 
-const catalog = require('../data/catalog.json');
+const CATALOG = path.join(__dirname, '..', 'data', 'catalog.json.gz');
 
 async function main() {
+  const catalog = JSON.parse(zlib.gunzipSync(fs.readFileSync(CATALOG)).toString('utf8'));
   await mongoose.connect(process.env.MONGODB_URI);
   await Product.deleteMany({});
   await Product.syncIndexes();
-  const docs = catalog.map(({ source, ...p }) => ({ ...p, source, rating: 0, reviewCount: 0 }));
-  const inserted = await Product.insertMany(docs, { ordered: false });
+  const inserted = await Product.insertMany(catalog, { ordered: false });
   console.log(`✅ Inserted ${inserted.length} catalog products`);
   await mongoose.connection.close();
 }

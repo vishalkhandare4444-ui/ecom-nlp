@@ -1,6 +1,6 @@
 # E-commerce NLP Search Backend
 
-A Node.js backend service that provides natural language product search using Google's Gemini AI and MongoDB, plus a **RAG shopping assistant** over 3,553 real Myntra products.
+A Node.js backend service that provides natural language product search using Google's Gemini AI and MongoDB, plus a **RAG shopping assistant** over 14,223 real Myntra fashion products.
 
 ## Features
 
@@ -9,7 +9,7 @@ A Node.js backend service that provides natural language product search using Go
 - 🔍 **Smart Product Search** with intelligent query parsing
 - 📊 **MongoDB Integration** with optimized search indexes
 - 🚀 **RESTful API** with Express.js
-- 📦 **3,553 real Myntra products** (or the original 20 sample products via `npm run seed`)
+- 📦 **14,223 real Myntra fashion products** with images, colours, occasions and ratings (or the original 20 sample products via `npm run seed`)
 - 🎯 **Context-Aware Search** understanding intent, features, and use cases
 
 ## RAG Shopping Assistant
@@ -33,7 +33,7 @@ Question ─► POST /api/assistant (Express)
 
 | Piece | Where |
 |---|---|
-| Product data: whatever is in MongoDB's `products` collection. Optional demo data: 3,553 real Myntra products | `npm run seed:catalog` (from `data/catalog.json`, built by `embedding-service/prepare_catalog.py`) |
+| Product data: whatever is in MongoDB's `products` collection. Optional demo data: 14,223 Myntra fashion products | `npm run seed:catalog` (from `data/catalog.json.gz`, built by `embedding-service/prepare_catalog.py` from `Fashion Dataset.csv`) |
 | Embeddings (`BAAI/bge-small-en-v1.5`, 384-dim) + HNSW index (hnswlib, M=16, ef_construction=200, ef=64), built from the MongoDB products and keyed by `_id` | `embedding-service/build_index.py`, `embedding-service/app.py` |
 | Hybrid retrieval | `services/retrieval.js` |
 | Prompt, generation, groundedness guard, retry + fallback | `services/ragPrompt.js`, `services/assistant.js` |
@@ -44,20 +44,22 @@ Question ─► POST /api/assistant (Express)
 
 ### Results
 
-From [`eval/results.md`](eval/results.md): 50 shopping queries plus 6 the catalog can't satisfy, top 8 results each. A product is relevant only if it meets *every* constraint in the query (type, audience, colour, budget, occasion, keywords such as "floral" or "high-rise"). The grader is `eval/relevance.js`, which shares no code with the retrieval service.
+From [`eval/results.md`](eval/results.md): 50 shopping queries plus 12 the catalog can't satisfy, top 8 results each, over all 14,223 products. A product is relevant only if it meets *every* constraint in the query (type, audience, colour, budget, occasion, keywords such as "floral" or "high-rise"). The grader is `eval/relevance.js`, which shares no code with the retrieval service.
 
 | System | Precision@8 | Hit@1 | Results over budget | Correct "nothing fits" |
 |---|---|---|---|---|
-| Filters only (smart-search, bugs fixed) | 60.4% | 64.0% | 0.0% | 66.7% |
-| Vector search only (HNSW) | 66.5% | 72.0% | 65.4% | 0.0% |
-| **Hybrid (filters + HNSW)** | **93.5%** | **98.0%** | **0.0%** | **100.0%** |
+| Filters only (smart-search, bugs fixed) | 59.8% | 58.0% | 0.0% | 75.0% (9/12) |
+| Vector search only (HNSW) | 68.8% | 76.0% | 82.1% | 0.0% (0/12) |
+| **Hybrid (filters + HNSW)** | **94.2%** | **98.0%** | **0.0%** | **83.3% (10/12)** |
 
-Hybrid retrieval takes a median of 23 ms (p95 26 ms) on a laptop CPU with local MongoDB. Pure vector search ranks well on meaning but ignores budgets: 65% of its results for queries with a budget were over it. Filters alone respect budgets but can't rank by meaning.
+Hybrid retrieval takes a median of 25 ms (p95 41 ms) on a laptop CPU with local MongoDB. Pure vector search ranks well on meaning but ignores budgets: 82% of its results for queries with a budget were over it. Filters alone respect budgets but can't rank by meaning.
 
 **Limitations, stated plainly:**
 - These numbers use the rule-based query parser. Set `GEMINI_API_KEY` and run `npm run eval` to measure Gemini parsing, answer groundedness and end-to-end latency, which this run did not cover.
 - The query parser vocabulary, the relevance grader and the 0.62 "not in catalog" threshold were all written against this same query set. A held-out query set is the next step.
-- The catalog is mostly women's ethnic and western wear, because that's what the public datasets contain.
+- The two "nothing fits" misses are the filter relaxation offering alternatives: pink girls' lehengas and skirts for "pink kurta for girls" (there is no pink girls' kurta), and a plain maxi dress for "layered maxi dress".
+- The 0.62 threshold has a thin margin: the weakest answerable query scored 0.664, but "wireless bluetooth headphones" scored 0.619.
+- The catalog is Myntra's women's section (only 8 men's products), so men's requests are treated as out of catalog. The query set started on an earlier 3,553-product catalog; the 6 queries with no correct product in this one moved to the impossible list unchanged, and 6 new queries cover sarees, lehengas, jackets, sweatshirts, co-ords and dupattas.
 
 Two bugs in the existing smart-search (`routes/search.js`) were fixed along the way. It OR-ed the subcategory with the broad category, so every clothing item matched "kurta". And its audience regex `/men/` also matched "women".
 
@@ -72,12 +74,12 @@ cp config.env.example config.env        # add GEMINI_API_KEY for written answers
 
 # 3. Products in MongoDB: use your existing data, or load the Myntra demo catalog
 npm install
-npm run seed:catalog                    # optional: replaces the products collection
+npm run seed:catalog                    # optional: replaces the products collection with data/catalog.json.gz
 
 # 4. Vector index from MongoDB + embedding service (Python 3.12+, uv)
 cd embedding-service
 uv sync
-uv run python build_index.py            # reads MONGODB_URI from config.env; ~10 s for 3,500 products
+uv run python build_index.py            # reads MONGODB_URI from config.env; ~30 s for 14,000 products
 uv run uvicorn app:app --port 8001      # leave running
 cd ..                                   # re-run build_index.py after products change
 
@@ -102,8 +104,7 @@ The response includes `answer`, the cited `products`, `results` (all retrieved p
 
 ### Data
 
-- [`Gssmc/myntra_dataset`](https://huggingface.co/datasets/Gssmc/myntra_dataset) (MIT): size variants deduplicated to one product each.
-- [`gatech-scheller-ai-in-business/myntra-products`](https://huggingface.co/datasets/gatech-scheller-ai-in-business/myntra-products) (Apache-2.0).
+`Fashion Dataset.csv`: 14,330 Myntra listings (name, price, colour, brand, image, rating, description and product attributes such as occasion, fabric and pattern), the same file the VShop ecommerce backend seeds its MongoDB from. `embedding-service/prepare_catalog.py` drops 106 duplicate ids and maps each row onto `models/Product.js`: garment type from the name, colours, occasion from the attributes. Names without a gender word count as women's, since this is Myntra's women's section.
 
 ## Quick Start
 

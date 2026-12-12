@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "catalogSize": 3553,
+  "catalogSize": 14223,
   "embeddingModel": "BAAI/bge-small-en-v1.5",
   "hnsw": {
     "M": 16,
@@ -8,39 +8,39 @@
   },
   "queryParser": "rules",
   "queries": 50,
-  "impossibleQueries": 6,
+  "impossibleQueries": 12,
   "summary": {
     "Filters only (smart-search, bugs fixed)": {
-      "precisionAt8": 0.6035714285714286,
-      "hitAt1": 0.64,
-      "mrr": 0.6933333333333332,
+      "precisionAt8": 0.5975,
+      "hitAt1": 0.58,
+      "mrr": 0.6625238095238096,
       "overBudgetShare": 0,
-      "noAnswer": 0.6666666666666666
+      "noAnswer": 0.75
     },
     "Vector search only (HNSW)": {
-      "precisionAt8": 0.6647619047619048,
-      "hitAt1": 0.72,
-      "mrr": 0.8001904761904761,
-      "overBudgetShare": 0.6538461538461539,
+      "precisionAt8": 0.6875,
+      "hitAt1": 0.76,
+      "mrr": 0.7905,
+      "overBudgetShare": 0.8214285714285714,
       "noAnswer": 0
     },
     "Hybrid (filters + HNSW)": {
-      "precisionAt8": 0.935,
+      "precisionAt8": 0.9415,
       "hitAt1": 0.98,
-      "mrr": 0.985,
+      "mrr": 0.9833333333333333,
       "overBudgetShare": 0,
-      "noAnswer": 1
+      "noAnswer": 0.8333333333333334
     }
   },
   "hybridRetrievalLatencyMs": {
-    "median": 22.544125,
-    "p95": 25.903875
+    "median": 25.340167,
+    "p95": 40.95925
   },
   "generation": null,
   "perQuery": [
     {
       "query": "black kurta for women under 1500",
-      "relevant": 37,
+      "relevant": 16,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -49,19 +49,19 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "Global Desi Women Black & White Printed Straight Kurta",
-          "Anouk Women Multicoloured & Black Printed Straight Kurta",
-          "Anouk Women Black & Gold-Toned Printed A-Line Kurta"
+          "Nayo Women Black & Brown Ethnic Motifs Printed Cotton Straight Kurta",
+          "KALINI Women Black Geometric Checked Thread Work Straight Kurta",
+          "max Women Black Ethnic Motifs Yoke Design Mirror Work Kurta"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.25,
+        "precision": 0.125,
         "hit1": 0,
-        "rr": 0.14285714285714285,
+        "rr": 0.125,
         "returned": 8,
-        "overBudget": 6,
+        "overBudget": 7,
         "top": [
-          "W Women Black Quirky Printed Kurta",
+          "FASHION DEPTH Women Black Ethnic Motifs Embroidered Kurta",
           "W Women Beige & Black Printed A-Line Kurta",
           "W Women Black & Golden Printed Straight Kurta"
         ]
@@ -73,15 +73,15 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "KALINI Women Black Geometric Checked Thread Work Straight Kurta",
           "Vishudh Women Black Checked Thread Work Kurta",
-          "Black Printed Round Neck Flared Kurta With 3/4Th Sleeves"
+          "Melange by Lifestyle Women Black Bandhani Printed Kurta",
+          "max Women Black Ethnic Motifs Yoke Design Mirror Work Kurta"
         ]
       }
     },
     {
       "query": "blue jeans for women under 1200",
-      "relevant": 13,
+      "relevant": 21,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -90,132 +90,9 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "Roadster Women Blue High-Rise Super Skinny Fit Clean Look Stretchable Jeans",
-          "High Star Women Blue Slim Fit Mid-Rise Clean Look Stretchable Jeans",
-          "People Women Blue Skinny Fit Clean Look Cropped Jeans"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.125,
-        "hit1": 0,
-        "rr": 0.3333333333333333,
-        "returned": 8,
-        "overBudget": 7,
-        "top": [
-          "People Women Blue Skinny Fit Jeans",
-          "People Women Blue Skinny Fit High-Rise Heavy Fade Cropped Jeans",
-          "People Women Blue Slim Fit Jeans"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": 0,
-        "top": [
-          "People Women Blue Slim Fit Jeans",
+          "People Women Blue Relaxed Fit High-Rise Cotton Jeans",
           "People Women Blue Skinny Fit Mid-Rise Clean Look Stretchable Jeans",
-          "People Women Blue Regular Fit Jeans"
-        ]
-      }
-    },
-    {
-      "query": "white top for women",
-      "relevant": 59,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Style Quotient Women White Printed Top",
-          "La Zoire Women Blue & White Striped A-Line Top",
-          "Taavi Women Navy Blue & White Woven Design Ikat Empire Sustainable Pure Cotton Top With Smocked detailing"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Style Quotient Women White Printed Top",
-          "Bronz Women White Solid Top",
-          "SASSAFRAS Women Classic White Solid Feminine Frills Top"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Style Quotient Women White Printed Top",
-          "Bronz Women White Solid Top",
-          "SASSAFRAS Women Classic White Solid Feminine Frills Top"
-        ]
-      }
-    },
-    {
-      "query": "floral dress",
-      "relevant": 9,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0,
-        "hit1": 0,
-        "rr": 0,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Anouk Women Beige & Blue Indigo Printed A-Line Dress",
-          "Inddus Women Green Printed Maxi Dress",
-          "Nayo Women Blue & White Printed Maxi Dress"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.5,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "PINKSKY Women Turquoise Blue & Pink Floral Print Empire Dress",
-          "RARE ROOTS Women Navy Blue Printed Empire Dress",
-          "Nayo Women Navy Blue & Green Printed Maxi Dress"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 0.5,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "PINKSKY Women Turquoise Blue & Pink Floral Print Empire Dress",
-          "RARE ROOTS Women Navy Blue Printed Empire Dress",
-          "Nayo Women Navy Blue & Green Printed Maxi Dress"
-        ]
-      }
-    },
-    {
-      "query": "kurta set for women under 3000",
-      "relevant": 90,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": 0,
-        "top": [
-          "Sangria Women Pink & Golden Printed Pure Cotton Kurta with Trousers",
-          "Sangria Women Pink Printed Pure Cotton Kurta with Trousers",
-          "Anouk Women Cream-Coloured Striped Kurta with Trousers"
+          "People Women Blue Skinny Fit Jeans"
         ]
       },
       "Vector search only (HNSW)": {
@@ -223,11 +100,134 @@
         "hit1": 0,
         "rr": 0.2,
         "returned": 8,
-        "overBudget": 3,
+        "overBudget": 7,
         "top": [
-          "W Women Black Quirky Printed Kurta",
-          "HERE&NOW Women Black & Silver Ethnic Motifs Printed Pure Cotton Kurta",
-          "Indo Era Woven Design Velvet Kurta Set"
+          "SASSAFRAS Woman Blue High-Rise Slim Fit Jeans",
+          "109F Women Navy Blue Slim Fit Jeans",
+          "Levis Women Blue 710 Super Skinny Fit Light Fade Stretchable Jeans"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": 0,
+        "top": [
+          "People Women Blue Skinny Fit Jeans",
+          "People Women Blue Slim Fit Jeans",
+          "Styli Women Blue Super Skinny Fit High-Rise Jeans"
+        ]
+      }
+    },
+    {
+      "query": "white top for women",
+      "relevant": 335,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Saffron Threads Women White Off-Shoulder Bardot Top",
+          "FabAlley White Polka Dot Print Front Tie Peplum Top",
+          "FableStreet Women White Solid Georgette Top"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "RARE Women White Solid Top",
+          "Style Quotient Women White Printed Top",
+          "SASSAFRAS Women Classic White Solid Feminine Frills Top"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "RARE Women White Solid Top",
+          "Style Quotient Women White Printed Top",
+          "SASSAFRAS Women Classic White Solid Feminine Frills Top"
+        ]
+      }
+    },
+    {
+      "query": "floral dress",
+      "relevant": 42,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0.125,
+        "hit1": 0,
+        "rr": 0.16666666666666666,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Readiprint Fashions Blue Embroidered Unstitched Dress Material",
+          "Biba Green Printed Unstitched Dress Material",
+          "JATRIQQ Navy Blue Embellished Silk Georgette Semi-Stitched Dress Material"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 0.625,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Stylee LIFESTYLE Navy Blue & Pink Floral Georgette Embroidered Unstitched Dress Material",
+          "Stylee LIFESTYLE Peach-Coloured Embroidered Unstitched Dress Material",
+          "Sera Women Stylish Black Floral Dress"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 0.625,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Stylee LIFESTYLE Navy Blue & Pink Floral Georgette Embroidered Unstitched Dress Material",
+          "Stylee LIFESTYLE Peach-Coloured Embroidered Unstitched Dress Material",
+          "Sera Women Stylish Black Floral Dress"
+        ]
+      }
+    },
+    {
+      "query": "kurta set for women under 3000",
+      "relevant": 156,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": 0,
+        "top": [
+          "Sangria Women Black Pure Cotton Kurta with Trousers",
+          "Bewakoof Women White & Blue Printed Cotton Night Suit",
+          "Libas Women Pink & White Floral Print Cotton Straight Kurta with Sharara & Dupatta"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 0.25,
+        "hit1": 0,
+        "rr": 0.2,
+        "returned": 8,
+        "overBudget": 5,
+        "top": [
+          "KALINI Women Brown Floral Printed Pleated Pure Cotton Kurta with Trousers",
+          "Indo Era Woven Design Velvet Kurta Set",
+          "HERE&NOW Women Black & Silver Ethnic Motifs Printed Pure Cotton Kurta"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -238,96 +238,55 @@
         "overBudget": 0,
         "top": [
           "HERE&NOW Women Blue Solid Kurta with Trousers",
-          "Kira Plus Women Blue & Printed Kurta Set",
-          "HERE&NOW Women Maroon Pure Cotton Striped Kurta with Solid Trousers"
-        ]
-      }
-    },
-    {
-      "query": "men's kurta for a festival",
-      "relevant": 64,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "DEYANN Men Blue Solid Kurta with Dhoti Pants",
-          "Hangup Men Grey Solid Kurta with Churidar",
-          "Ethnicity Men Blue Solid A-Line Kurta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.625,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "TAG 7 Men White & Blue Kurta Pyjama with Jacket",
-          "Manu Men Cream-Coloured Self Design Kurta with Pyjamas",
-          "RAJUBHAI HARGOVINDAS Men Black Woven Design Straight Kurta"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "TAG 7 Men White & Blue Kurta Pyjama with Jacket",
-          "RAJUBHAI HARGOVINDAS Men Black Woven Design Straight Kurta",
-          "RAJUBHAI HARGOVINDAS Men Green Woven Design Straight Kurta"
+          "GERUA Women Black Regular Kurta With Palazzos",
+          "GERUA Women White Yoke Design Panelled Pure Cotton Kurta with Sharara"
         ]
       }
     },
     {
       "query": "high-rise skinny jeans",
-      "relevant": 40,
+      "relevant": 98,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.375,
+        "precision": 0,
         "hit1": 0,
-        "rr": 0.3333333333333333,
+        "rr": 0,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "High Star Women Plus Size Blue Slim Fit High-Rise Clean Look Stretchable Jeans",
-          "HERE&NOW Women Navy Blue Bootcut Fit Stretchable Jeans",
-          "DOLCE CRUDO Women Navy Blue Skinny Fit High-Rise Clean Look Stretchable Cropped Jeans"
+          "People Women Blue Relaxed Fit High-Rise Cotton Jeans",
+          "Levis Women Blue 714 Straight Fit High-Rise Light Fade Stretchable Jeans",
+          "People Women Blue Skinny Fit Jeans"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.25,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Belliskey Women Black Skinny Fit High-Rise Side Slit Detailed Clean Look Jeans",
-          "SASSAFRAS Woman Blue High-Rise Slim Fit Jeans",
-          "High Star Women Black Slim Fit High-Rise Clean Look Stretchable Jeans"
+          "Belliskey Women Black Super Skinny Fit High-Rise Clean Look Jeans",
+          "ONLY Women Blue Skinny Fit High-Rise Jeans",
+          "Belliskey Women Blue Skinny Fit High-Rise Clean Look Jeans"
         ]
       },
       "Hybrid (filters + HNSW)": {
-        "precision": 0.25,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Belliskey Women Black Skinny Fit High-Rise Side Slit Detailed Clean Look Jeans",
-          "SASSAFRAS Woman Blue High-Rise Slim Fit Jeans",
-          "High Star Women Black Slim Fit High-Rise Clean Look Stretchable Jeans"
+          "Belliskey Women Black Super Skinny Fit High-Rise Clean Look Jeans",
+          "ONLY Women Blue Skinny Fit High-Rise Jeans",
+          "Belliskey Women Blue Skinny Fit High-Rise Clean Look Jeans"
         ]
       }
     },
     {
       "query": "pink palazzos",
-      "relevant": 19,
+      "relevant": 56,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -336,21 +295,21 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "TAG 7 Women Set of 2 Pink & Teal Blue Solid Flared Palazzos",
-          "Fusion Beats Women Pink Wide Leg Solid Palazzos",
-          "HERE&NOW Women Off-White & Pink Printed Wide Leg Cropped Palazzos"
+          "RANGMANCH BY PANTALOONS Women Pink & Silver-Toned Printed Straight Palazzos",
+          "TWIN BIRDS Women Pink Solid Woven Palazzo",
+          "Aawari Women Pink & White Printed Flared Palazzos"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.875,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Ishin Women Pink Self Design Straight Palazzos",
-          "Sangria Women Pink Printed Ethnic Palazzos",
-          "TAG 7 Women Set of 2 Pink & Maroon Solid Flared Palazzos"
+          "Libas Women Pink Floral Printed Ethnic Palazzos",
+          "Clora Creation Women Pink Knitted Ethnic Palazzos",
+          "TWIN BIRDS Women Pink Solid Woven Palazzo"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -360,38 +319,38 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Ishin Women Pink Self Design Straight Palazzos",
-          "Sangria Women Pink Printed Ethnic Palazzos",
-          "TAG 7 Women Set of 2 Pink & Maroon Solid Flared Palazzos"
+          "Libas Women Pink Floral Printed Ethnic Palazzos",
+          "Clora Creation Women Pink Knitted Ethnic Palazzos",
+          "TWIN BIRDS Women Pink Solid Woven Palazzo"
         ]
       }
     },
     {
       "query": "black skirt under 1000",
-      "relevant": 8,
+      "relevant": 11,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.75,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
-        "returned": 6,
+        "returned": 8,
         "overBudget": 0,
         "top": [
-          "Global Desi Women Black Printed A-Line Maxi Skirt",
           "N-Gal Black Flared Mini Skirt",
+          "Zivame Women Black Solid Straight Skirt",
           "H&M Women Black Abstract Printed A-line Mini Skirt"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.125,
+        "precision": 0,
         "hit1": 0,
-        "rr": 0.16666666666666666,
+        "rr": 0,
         "returned": 8,
-        "overBudget": 7,
+        "overBudget": 8,
         "top": [
-          "AKIMIA Black Velvet Finish Maxi Straight Skirt",
-          "Zastraa Black Flared A-Line Skirt",
-          "DEEBACO Black A-Line Maxi Skirt"
+          "RARE Women Black Solid Ruched Detail Flounce Hem A-Line Skirt",
+          "People Women Black & Pink Printed A-Line Maxi Skirts",
+          "Hive91 Women Black Printed A-Line Maxi Skirts"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -401,15 +360,15 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "N-Gal Black Flared Mini Skirt",
-          "Bitterlime Black Midi A-line Skirt",
-          "Global Desi Women Black Printed A-Line Maxi Skirt"
+          "VASTRADO Women Red & Black Checked Mini-Length Cotton Skirts",
+          "Zivame Women Black Solid Straight Skirt",
+          "N-Gal Black Flared Mini Skirt"
         ]
       }
     },
     {
       "query": "jumpsuit for women under 2000",
-      "relevant": 55,
+      "relevant": 206,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -418,21 +377,21 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "Juniper Women Olive Green & Beige Floral Printed Basic Jumpsuit",
-          "Martini Women Maroon Solid Basic Jumpsuit",
-          "URBANIC Women Black Solid Cropped Basic Jumpsuit with Tie-Up Detail"
+          "max Women Pink & White Basic Jumpsuit",
+          "Miaz Lifestyle Women Mustard & White Basic Jumpsuit",
+          "Martini Women Maroon Solid Basic Jumpsuit"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.25,
-        "hit1": 0,
-        "rr": 0.5,
+        "precision": 0.375,
+        "hit1": 1,
+        "rr": 1,
         "returned": 8,
         "overBudget": 5,
         "top": [
-          "STREET 9 Women Green Self Design Jumpsuit",
-          "U&F Women Olive Green Solid Accordion Pleated Smocked Basic Jumpsuit",
-          "U&F Women Black Smoked Bodice Solid Basic Jumpsuit"
+          "FOREVER 21 Women Green Solid Basic Jumpsuit",
+          "FOREVER 21 Women Brown Solid Basic Jumpsuit",
+          "20Dresses Black Basic Jumpsuit"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -442,26 +401,26 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "U&F Women Olive Green Solid Accordion Pleated Smocked Basic Jumpsuit",
-          "U&F Women Black Smoked Bodice Solid Basic Jumpsuit",
-          "Rue Collection Women Multicoloured Striped Capri Jumpsuit"
+          "FOREVER 21 Women Green Solid Basic Jumpsuit",
+          "FOREVER 21 Women Brown Solid Basic Jumpsuit",
+          "FOREVER 21 Black Basic Jumpsuit"
         ]
       }
     },
     {
       "query": "denim shorts for women",
-      "relevant": 27,
+      "relevant": 83,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.375,
+        "precision": 0.5,
         "hit1": 0,
         "rr": 0.5,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Chkokko Women Black Side Panelled Regular Fit Double Layered Running Shorts",
-          "Roadster Women Blue Washed Regular Fit Denim Shorts",
-          "H&M Women Black Cotton Jersey Cycling Shorts"
+          "HRX By Hrithik Roshan Lifestyle Women Medieval Blue Cotton Colourblock Shorts",
+          "Crimsoune Club Women Blue Washed Slim Fit Denim Shorts",
+          "URBANIC Women Black Denim Shorts"
         ]
       },
       "Vector search only (HNSW)": {
@@ -471,9 +430,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "SASSAFRAS Women Blue Washed High-Rise Pure Cotton Denim Shorts",
-          "Ginger by Lifestyle Women Blue Washed Denim Shorts",
-          "DressBerry Women Blue Washed Regular Fit Denim Shorts"
+          "URBANIC Women Black Denim Shorts",
+          "FOREVER 21 Women Blue Floral Printed Denim Shorts",
+          "BoStreet Women Black Loose Fit Denim Shorts"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -483,15 +442,15 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "SASSAFRAS Women Blue Washed High-Rise Pure Cotton Denim Shorts",
-          "Ginger by Lifestyle Women Blue Washed Denim Shorts",
-          "DressBerry Women Blue Washed Regular Fit Denim Shorts"
+          "URBANIC Women Black Denim Shorts",
+          "FOREVER 21 Women Blue Floral Printed Denim Shorts",
+          "BoStreet Women Black Loose Fit Denim Shorts"
         ]
       }
     },
     {
       "query": "green kurti",
-      "relevant": 21,
+      "relevant": 51,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -500,21 +459,21 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "ADA Sea Green & White Ethnic Motifs Embroidered Chikankari Kurti",
-          "Anubhutee Red & Green Ethnic Motifs Printed Gotta Patti Gotta Patti Kurti",
-          "HERE&NOW Sea Green & Maroon Ethnic Motifs Print Straight Kurti"
+          "Jaipur Kurti Women Olive Green Solid Straight Fit Pleated Cotton Trousers",
+          "Tissu Green & White Floral Printed Kurti",
+          "ADA Women Red & Green Chikankari Embroidered Pure Cotton Straight Sustainable Kurti"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.75,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "HERE&NOW Sea Green & Maroon Ethnic Motifs Print Straight Kurti",
-          "ADA Women Red & Green Chikankari Embroidered Pure Cotton Straight Sustainable Kurti",
-          "HERE&NOW Women Green & White Ethnic Motifs Printed Kurti"
+          "HERE&NOW Women Green Self-Striped Pure Cotton Kurti",
+          "SUTI Green Embroidered Kurti",
+          "HERE&NOW Sea Green & Maroon Ethnic Motifs Print Straight Kurti"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -524,15 +483,15 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "HERE&NOW Sea Green & Maroon Ethnic Motifs Print Straight Kurti",
-          "ADA Women Red & Green Chikankari Embroidered Pure Cotton Straight Sustainable Kurti",
-          "HERE&NOW Women Green & White Ethnic Motifs Printed Kurti"
+          "HERE&NOW Women Green Self-Striped Pure Cotton Kurti",
+          "SUTI Green Embroidered Kurti",
+          "HERE&NOW Sea Green & Maroon Ethnic Motifs Print Straight Kurti"
         ]
       }
     },
     {
       "query": "ethnic kurta for girls",
-      "relevant": 21,
+      "relevant": 1,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 0,
@@ -543,56 +502,15 @@
         "top": []
       },
       "Vector search only (HNSW)": {
-        "precision": 0.375,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Ethnicity Girls Multicoloured Printed A-Line Kurta",
-          "Ethnicity Girls Teal Green & Purple Embroidered Kurta with Pyjamas & Dupatta",
-          "Ethnicity Girls Teal & Printed Kurta with Churidar & Dupatta"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Ethnicity Girls Multicoloured Printed A-Line Kurta",
-          "Ethnicity Girls Teal Green & Purple Embroidered Kurta with Pyjamas & Dupatta",
-          "Ethnicity Girls Teal & Printed Kurta with Churidar & Dupatta"
-        ]
-      }
-    },
-    {
-      "query": "kurta pyjama set for boys",
-      "relevant": 19,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.5,
+        "precision": 0,
         "hit1": 0,
-        "rr": 0.5,
+        "rr": 0,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "JBN Creation Boys Black & Grey Solid Kurta with Churidar",
-          "BownBee Boys White Solid Kurta with Pyjamas",
-          "SOJANYA Boys Blue & Black Solid Kurta with Harem Pants"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.875,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "KID1 Boys Orange & Blue Printed Kurta with Pyjamas",
-          "AJ Dezines Kids Beige & Pink Kurta Pyjama Waistcoat Set for Boys",
-          "YK Boys Blue & Black Solid Kurta with Pyjama"
+          "Ethnicity Women Brown Floral Embroidered Thread Work Pure Silk Kurti",
+          "W Women Green Ethnic Motifs Thread Work Kurta",
+          "KALINI Women Black Ethnic Motifs Kurta"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -602,56 +520,220 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "KID1 Boys Orange & Blue Printed Kurta with Pyjamas",
-          "AJ Dezines Kids Beige & Pink Kurta Pyjama Waistcoat Set for Boys",
-          "YK Boys Blue & Black Solid Kurta with Pyjama"
+          "ADIVA Girls Teal Blue & Beige Woven Design Kurta Set with Dupatta",
+          "VASTRAMAY Girls Maroon & Cream-Coloured Semi-Stitched Lehenga & Ready to Wear",
+          "EthnoVogue Girls Beige & Green Embellished Mukaish Lehenga & Blouse With Dupatta"
         ]
       }
     },
     {
       "query": "yellow top under 800",
-      "relevant": 7,
+      "relevant": 9,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.5714285714285714,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
-        "returned": 4,
+        "returned": 8,
         "overBudget": 0,
         "top": [
+          "H&M Yellow Puff-Sleeved Jersey Top",
           "Tokyo Talkies Women Yellow Solid Fitted Crop Top",
-          "Global Desi Women Mustard Yellow Printed Top",
-          "Fabindia Mustard Yellow Pure Cotton Regular Top"
+          "Rosaline by Zivame Yellow Print Top"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.2857142857142857,
+        "precision": 0.25,
         "hit1": 0,
-        "rr": 0.5,
+        "rr": 0.3333333333333333,
         "returned": 8,
         "overBudget": 6,
         "top": [
+          "HIGHLIGHT FASHION EXPORT Yellow Embellished Regular Top",
           "Tokyo Talkies Women Yellow Solid Crop Top",
-          "IMARA by Women Yellow Solid Sleeveless Top",
-          "H&M Women Yellow Rapid-Dry Sports Top"
+          "Disrupt Women's Yellow Racer Back High Neck Slim Fit Smart Crop Top"
         ]
       },
       "Hybrid (filters + HNSW)": {
         "precision": 1,
         "hit1": 1,
         "rr": 1,
-        "returned": 7,
+        "returned": 8,
         "overBudget": 0,
         "top": [
-          "IMARA by Women Yellow Solid Sleeveless Top",
+          "Disrupt Women's Yellow Racer Back High Neck Slim Fit Smart Crop Top",
           "Tokyo Talkies Women Yellow Solid Fitted Crop Top",
-          "Fabindia Mustard Yellow Pure Cotton Regular Top"
+          "Rosaline by Zivame Yellow Print Top"
         ]
       }
     },
     {
       "query": "navy blue trousers for women",
-      "relevant": 27,
+      "relevant": 62,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0.375,
+        "hit1": 0,
+        "rr": 0.2,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "SASSAFRAS Women Stunning Blue Solid Elevated Bottom Trousers",
+          "FableStreet Women Blue Comfort Loose Fit Trousers",
+          "Allen Solly Woman Women Blue Trousers"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "max Women Navy Blue Solid Trousers",
+          "Go Colors Women Navy Blue Trousers",
+          "Columbia Women Navy Blue Solid High Rise Slim Fit Trousers"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "max Women Navy Blue Solid Trousers",
+          "Go Colors Women Navy Blue Trousers",
+          "Columbia Women Navy Blue Solid High Rise Slim Fit Trousers"
+        ]
+      }
+    },
+    {
+      "query": "maroon kurta for women",
+      "relevant": 57,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "SWAGG INDIA Women Maroon Ethnic Motifs Chikankari Embroidered Kurta with Palazzos",
+          "Fabindia Women Maroon Ethnic Motifs Print Regular Pure Cotton Kurta with Trousers",
+          "Taavi Women Maroon & Black Ajrakh Hand Block Print Pure Cotton Sustainable A-Line Kurta"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Fabindia Women Maroon Ethnic Motifs Print Regular Pure Cotton Kurta with Trousers",
+          "MAFE Women Maroon Floral Printed Kurta with Trousers",
+          "Nayo Women Maroon Geometric Printed Kurta"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Fabindia Women Maroon Ethnic Motifs Print Regular Pure Cotton Kurta with Trousers",
+          "MAFE Women Maroon Floral Printed Kurta with Trousers",
+          "Nayo Women Maroon Geometric Printed Kurta"
+        ]
+      }
+    },
+    {
+      "query": "printed a-line kurta under 1000",
+      "relevant": 5,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0,
+        "hit1": 0,
+        "rr": 0,
+        "returned": 8,
+        "overBudget": 0,
+        "top": [
+          "max Women Brown Kurta",
+          "Sangria Women Off White & Grey Floral Print Straight Kurta",
+          "Anouk Women Blue & Off White Floral Printed Kurta"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 0,
+        "hit1": 0,
+        "rr": 0,
+        "returned": 8,
+        "overBudget": 8,
+        "top": [
+          "W Women Beige & Black Printed A-Line Kurta",
+          "W Women Navy Blue Printed A-Line Kurta",
+          "Get Glamr Navy Blue Printed A-Line Kurta"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 0.2,
+        "hit1": 0,
+        "rr": 0.16666666666666666,
+        "returned": 8,
+        "overBudget": 0,
+        "top": [
+          "max Women Rust Ethnic Motifs Printed Kurta",
+          "max Women Red Ethnic Motifs Printed Kurta",
+          "HERE&NOW Women Yellow Ethnic Motifs Printed Kurta"
+        ]
+      }
+    },
+    {
+      "query": "cotton straight kurta",
+      "relevant": 332,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0.375,
+        "hit1": 0,
+        "rr": 0.5,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Sangria Women Black Pure Cotton Kurta with Trousers",
+          "Sztori Women Plus Size Magenta Floral Printed Pure Cotton Kurta",
+          "Varanga Women Sea Green & White Bandhani Printed Georgette Kurta"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 0.875,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "HERE&NOW Women White Solid Straight Kurta",
+          "Varanga Mustard Marigold Cotton Straight Kurta",
+          "Biba Women Off-White & Charcoal Grey Striped Straight Kurta"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 0.875,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "HERE&NOW Women White Solid Straight Kurta",
+          "Varanga Mustard Marigold Cotton Straight Kurta",
+          "Biba Women Off-White & Charcoal Grey Striped Straight Kurta"
+        ]
+      }
+    },
+    {
+      "query": "formal trousers for the office",
+      "relevant": 104,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 0.375,
@@ -660,171 +742,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "KASSUALLY Women Navy Blue Loose Fit Joggers",
-          "Jaipur Kurti Women Blue Solid Trousers",
-          "Jaipur Kurti Women Turquoise Blue Casual Trousers"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.75,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "W Women Navy Blue Regular Fit Solid Cropped Drop Crotch Trousers",
-          "Mast & Harbour Women Navy Blue Floral Printed Trousers",
-          "Go Colors Women Navy Blue Solid Relaxed Fit Casual Trousers"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 0.75,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "W Women Navy Blue Regular Fit Solid Cropped Drop Crotch Trousers",
-          "Mast & Harbour Women Navy Blue Floral Printed Trousers",
-          "Go Colors Women Navy Blue Solid Relaxed Fit Casual Trousers"
-        ]
-      }
-    },
-    {
-      "query": "maroon kurta for women",
-      "relevant": 44,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "RARE ROOTS Women Maroon & Navy Blue Printed Panelled A-Line Kurta",
-          "Shree Women Maroon Solid Pleated A-Line Kurta",
-          "Sangria Women Maroon Printed A-Line Kurta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Fabindia Women Maroon Ethnic Motifs Print Regular Pure Cotton Kurta with Trousers",
-          "RARE ROOTS Women Maroon Printed A-Line Kurta",
-          "Varanga Women Maroon Embellished Straight Kurta"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Fabindia Women Maroon Ethnic Motifs Print Regular Pure Cotton Kurta with Trousers",
-          "RARE ROOTS Women Maroon Printed A-Line Kurta",
-          "Varanga Women Maroon Embellished Straight Kurta"
-        ]
-      }
-    },
-    {
-      "query": "printed a-line kurta under 1000",
-      "relevant": 40,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.125,
-        "hit1": 0,
-        "rr": 0.5,
-        "returned": 8,
-        "overBudget": 0,
-        "top": [
-          "The Indian Garage Co Men Mustard Solid Straight Kurta",
-          "Anouk Women Red Printed A-Line Kurta",
-          "Svanik Men Blue & Cream-Coloured Colourblocked Straight Kurta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.5,
-        "hit1": 0,
-        "rr": 0.25,
-        "returned": 8,
-        "overBudget": 4,
-        "top": [
-          "W Women Beige & Black Printed A-Line Kurta",
-          "HERE&NOW Women Red Printed A-Line Kurta",
-          "W Women Navy Blue Printed A-Line Kurta"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 0.75,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": 0,
-        "top": [
-          "Anouk Women Off-White Printed A-Line Kurta",
-          "Ethnicity Girls Multicoloured Printed A-Line Kurta",
-          "GERUA Women Yellow & Pink Printed A-Line Kurta"
-        ]
-      }
-    },
-    {
-      "query": "cotton straight kurta",
-      "relevant": 188,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0,
-        "hit1": 0,
-        "rr": 0,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Ethnicity Men Blue Solid A-Line Kurta",
-          "612 league Boys Red & Beige Solid Kurta with Churidar and Waistcoat",
-          "The Indian Garage Co Men Blue & White Printed A-Line Kurta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.25,
-        "hit1": 0,
-        "rr": 0.25,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Fabindia Women Off-White Solid Straight Kurta",
-          "Freehand Men Yellow Solid Straight Kurta",
-          "CHILL WINSTON Men Black Solid Straight Kurta"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 0.25,
-        "hit1": 0,
-        "rr": 0.25,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Fabindia Women Off-White Solid Straight Kurta",
-          "Freehand Men Yellow Solid Straight Kurta",
-          "CHILL WINSTON Men Black Solid Straight Kurta"
-        ]
-      }
-    },
-    {
-      "query": "formal trousers for the office",
-      "relevant": 34,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.125,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 1,
-        "overBudget": null,
-        "top": [
-          "Mast & Harbour Women Black Formal Trousers"
+          "BROADSTAR Women Black Straight Fit High-Rise Easy Wash Trousers",
+          "FableStreet Women Maroon Flared Solid Parallel Trousers",
+          "Next One Women Black Straight Fit High-Rise Trousers"
         ]
       },
       "Vector search only (HNSW)": {
@@ -835,49 +755,49 @@
         "overBudget": null,
         "top": [
           "Mast & Harbour Women Black Formal Trousers",
-          "URBANIC Women Blue Tie and Dye Printed High-Rise Trousers",
-          "Popnetic Women Classy White Tie & Dye 2.0 Trousers"
+          "20Dresses Women Blue Trousers",
+          "R26 Women White Floral Printed Trousers"
         ]
       },
       "Hybrid (filters + HNSW)": {
-        "precision": 1,
+        "precision": 0.25,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
           "Mast & Harbour Women Black Formal Trousers",
-          "Anouk Women Pink Floral Embroidered Pleated Thread Work Kurta with Trousers",
-          "Anouk Women Maroon Striped Kantha Work Yarn Dyed Kurta with Trousers"
+          "FableStreet Women Rust Orange Regular Fit Solid Parallel Trousers",
+          "theRebelinme Women Plus size Beige Smart Straight Fit High-Rise Trousers"
         ]
       }
     },
     {
       "query": "crop top for women",
-      "relevant": 38,
+      "relevant": 330,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0,
+        "precision": 0.25,
         "hit1": 0,
-        "rr": 0,
+        "rr": 0.2,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "BIBA Black High-Low Top with Sheer Detail",
-          "Fabindia Women Green Embroidered Top",
-          "Global Desi Women Blue Printed Kaftan Top"
+          "LILL Women Maroon Top with Trousers",
+          "Kook N Keech Emoji Women Stunning Blue Graphic Frayed Denim Top",
+          "Taavi Women Brown Printed Accordion Pleats Peplum Top"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.875,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Global Desi Women Maroon Printed Crop Top",
-          "Mayra Women Magenta Printed Regular Crop Top",
-          "20Dresses Pink & White Floral Print Crop Top"
+          "URBANIC Women Blue & White Printed Crop Top With Skirt",
+          "URBANIC Women Khaki Ruched Crop Top With Skirt",
+          "STREET 9 Women Green & Navy Blue Printed Crop Top with Skirt"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -887,26 +807,26 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Global Desi Women Maroon Printed Crop Top",
-          "Mayra Women Magenta Printed Regular Crop Top",
-          "Mayra Women Black Self Design Crop Top"
+          "URBANIC Women Blue & White Printed Crop Top With Skirt",
+          "URBANIC Women Khaki Ruched Crop Top With Skirt",
+          "STREET 9 Women Green & Navy Blue Printed Crop Top with Skirt"
         ]
       }
     },
     {
       "query": "olive green jumpsuit",
-      "relevant": 10,
+      "relevant": 22,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.25,
-        "hit1": 1,
-        "rr": 1,
+        "precision": 0.375,
+        "hit1": 0,
+        "rr": 0.3333333333333333,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Roadster Women Olive Green & Black Self-Checked Cropped Basic Jumpsuit",
-          "SASSAFRAS Mustard Yellow & Green Floral Print Wrap Playsuit",
-          "SASSAFRAS Sea Green and Black Colourblocked Smocked Jumpsuit"
+          "ONLY Green & Pink Abstract Printed Basic Jumpsuit",
+          "Miss Chase Green Off-Shoulder Layered Jumpsuit",
+          "AMERICAN EAGLE OUTFITTERS Women Olive Green Solid Cotton Jumpsuit"
         ]
       },
       "Vector search only (HNSW)": {
@@ -916,9 +836,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
+          "Eavan Olive Green Basic Jumpsuit",
           "Zink London Olive Green Basic Jumpsuit",
-          "DressBerry Olive Green Solid Belted Jumpsuit",
-          "KASSUALLY Women Olive Green Off-Shoulder Tropical Printed Jumpsuit"
+          "BROADSTAR Olive Green Basic Jumpsuit"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -928,67 +848,26 @@
         "returned": 8,
         "overBudget": null,
         "top": [
+          "Eavan Olive Green Basic Jumpsuit",
           "Zink London Olive Green Basic Jumpsuit",
-          "DressBerry Olive Green Solid Belted Jumpsuit",
-          "KASSUALLY Women Olive Green Off-Shoulder Tropical Printed Jumpsuit"
-        ]
-      }
-    },
-    {
-      "query": "white kurta for men under 1500",
-      "relevant": 38,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": 0,
-        "top": [
-          "SOJANYA Men Black & White Solid Kurta with Pyjama",
-          "even Men White & Grey Striped Straight Kurta",
-          "The Indian Garage Co Men Blue & White Printed A-Line Kurta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.5,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": 3,
-        "top": [
-          "VASTRAMAY Men White Solid Kurta with Pyjamas",
-          "KALINI Women White Ethnic Motifs Printed Empire Pure Cotton Kurta with Trousers & With Dupatta",
-          "British Club Men Yellow & White Striped Straight Kurta"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": 0,
-        "top": [
-          "VASTRAMAY Men White Solid Kurta with Pyjamas",
-          "British Club Men Yellow & White Striped Straight Kurta",
-          "Freehand Men White Solid Kurta with Pyjamas"
+          "BROADSTAR Olive Green Basic Jumpsuit"
         ]
       }
     },
     {
       "query": "lehenga for girls",
-      "relevant": 23,
+      "relevant": 180,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.625,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
-        "returned": 5,
+        "returned": 8,
         "overBudget": null,
         "top": [
-          "YK Girls Yellow & Blue Printed Ready to Wear Lehenga & Blouse with Dupatta",
-          "YK Girls Pink & Yellow Embroidered Ready to Wear Lehenga Choli with Dupatta",
-          "pspeaches Girls Blue & Green Printed Ready to Wear Lehenga & Blouse with Dupatta"
+          "SKY HEIGHTS Girls Navy Blue & Cream Embellished Lehenga Choli With Dupatta",
+          "Bitiya by Bhama Girls Red & Mustard Yellow Woven Design Gota Patti Ready to Wear Lehenga",
+          "Aarika Girls Black & Pink Embellished Ready to Wear Lehenga & Blouse with Dupatta"
         ]
       },
       "Vector search only (HNSW)": {
@@ -998,9 +877,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Aarika Girls Blue & Cream-Coloured Embroidered Ready to Wear Lehenga & Blouse with Dupatta",
-          "BETTY Girls Green & Pink Embroidered Unstitched Lehenga & Blouse with Dupatta",
-          "YK Girls Blue Ready to Wear Lehenga & Blouse with Dupatta"
+          "EthnoVogue Girls Lavender Embroidered Made to Measure Lehenga &",
+          "titliyan Girls Pink & Silver-Toned Printed Ready to Wear Lehenga &",
+          "White World Girls Pink & Blue Mirror Work Ready to Wear Lehenga &"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1010,38 +889,38 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Aarika Girls Blue & Cream-Coloured Embroidered Ready to Wear Lehenga & Blouse with Dupatta",
-          "BETTY Girls Green & Pink Embroidered Unstitched Lehenga & Blouse with Dupatta",
-          "YK Girls Blue Ready to Wear Lehenga & Blouse with Dupatta"
+          "EthnoVogue Girls Lavender Embroidered Made to Measure Lehenga &",
+          "titliyan Girls Pink & Silver-Toned Printed Ready to Wear Lehenga &",
+          "White World Girls Pink & Blue Mirror Work Ready to Wear Lehenga &"
         ]
       }
     },
     {
       "query": "black jeans for women under 1300",
-      "relevant": 8,
+      "relevant": 12,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.875,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
-        "returned": 7,
+        "returned": 8,
         "overBudget": 0,
         "top": [
+          "People Women Black Slim Fit Mid-Rise Clean Look Cotton Jeans",
           "People Women Black Pure Cotton Skinny Fit Jeans",
-          "People Women Black Skinny Fit Slash Knee Jeans",
-          "People Women Black Slim Fit Jeans"
+          "max Women Black Jeans"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.125,
+        "precision": 0,
         "hit1": 0,
-        "rr": 0.16666666666666666,
+        "rr": 0,
         "returned": 8,
-        "overBudget": 7,
+        "overBudget": 8,
         "top": [
-          "SASSAFRAS Women Black Regular Fit High-Rise Clean Look Jeans",
           "SASSAFRAS Women Black Slim Fit High-Rise Clean Look Stretchable Jeans",
-          "SASSAFRAS Women Black Slim Fit Mid-Rise Clean Look Stretchable Cropped Jeans"
+          "SASSAFRAS Women Black Regular Fit High-Rise Clean Look Jeans",
+          "SASSAFRAS Woman Black High-Rise Relaxed Fit Jeans"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1052,96 +931,55 @@
         "overBudget": 0,
         "top": [
           "max Women Black Jeans",
-          "High Star Women Black Slim Fit Mid-Rise Clean Look Stretchable Jeans",
-          "People Women Black Pure Cotton Skinny Fit Jeans"
+          "ether Women Black Regular Fit Mid-Rise Clean Look Stretchable Jeans",
+          "High Star Women Black Slim Fit Mid-Rise Clean Look Stretchable Jeans"
         ]
       }
     },
     {
       "query": "tunic for women under 1000",
-      "relevant": 7,
+      "relevant": 13,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.8571428571428571,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
-        "returned": 6,
+        "returned": 8,
         "overBudget": 0,
         "top": [
-          "Shree Charcoal Grey Solid Tunic",
-          "Soch Beige Solid Tunic",
-          "Global Desi Blue Printed Tunic"
+          "max Yellow Embroidered Thread Work Tunic",
+          "AKKRITI BY PANTALOONS Women Blue & Yellow Embroidered Tunic",
+          "Yufta Women Navy Blue & Grey Printed Tunic"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.2857142857142857,
-        "hit1": 0,
-        "rr": 0.3333333333333333,
+        "precision": 0.125,
+        "hit1": 1,
+        "rr": 1,
         "returned": 8,
-        "overBudget": 6,
+        "overBudget": 7,
         "top": [
-          "Global Desi Women's Pink & White Printed Tunic",
-          "Global Desi Women Mustard Yellow Embroidered Tunic",
-          "Global Desi Women Yellow Printed Tunic"
+          "max Yellow Embroidered Thread Work Tunic",
+          "Global Desi Women Pink & White Ethnic Motifs Embroidered Tunic",
+          "Fabindia Women Pink Striped Straight Silk Tunic"
         ]
       },
       "Hybrid (filters + HNSW)": {
         "precision": 1,
         "hit1": 1,
         "rr": 1,
-        "returned": 7,
+        "returned": 8,
         "overBudget": 0,
         "top": [
-          "Global Desi Women Yellow Printed Tunic",
-          "Soch Beige Solid Tunic",
-          "Global Desi Blue Printed Tunic"
+          "max Yellow Embroidered Thread Work Tunic",
+          "Bronz Women Off-White Printed Tunic",
+          "Bronz Women Beige Solid Tunic"
         ]
       }
     },
     {
       "query": "off white kurta set",
-      "relevant": 3,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 3,
-        "overBudget": null,
-        "top": [
-          "Indo Era Tranquil Off White And Yellow Yoke Design Kurta Set",
-          "Vishudh Women Off White Embroidered Regular Pure Cotton Kurta with Palazzo",
-          "IkDaiya Women Off White Floral Embroidered Kurti with Trousers & With Dupatta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.6666666666666666,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Indo Era Tranquil Off White And Yellow Yoke Design Kurta Set",
-          "Yuris Women Green & Off-White Printed Pure Cotton Kurta with Trousers",
-          "GERUA Women White Yoke Design Panelled Pure Cotton Kurta with Sharara"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 3,
-        "overBudget": null,
-        "top": [
-          "Indo Era Tranquil Off White And Yellow Yoke Design Kurta Set",
-          "Vishudh Women Off White Embroidered Regular Pure Cotton Kurta with Palazzo",
-          "IkDaiya Women Off White Floral Embroidered Kurti with Trousers & With Dupatta"
-        ]
-      }
-    },
-    {
-      "query": "beige trousers",
-      "relevant": 19,
+      "relevant": 12,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -1150,173 +988,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Trend Arrest Women Beige Loose Fit High-Rise Cotton Bootcut Trousers",
-          "W Women Beige Regular Fit Solid Parallel Trousers",
-          "Sangria Women Beige & Navy Blue Regular Fit Printed Trousers"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Go Colors Women Beige Cotton Trousers",
-          "W Women Beige Slim Fit Solid Regular Cropped Trousers",
-          "W Women Beige Regular Fit Solid Parallel Trousers"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Go Colors Women Beige Cotton Trousers",
-          "W Women Beige Slim Fit Solid Regular Cropped Trousers",
-          "W Women Beige Regular Fit Solid Parallel Trousers"
-        ]
-      }
-    },
-    {
-      "query": "mustard kurta",
-      "relevant": 39,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Jompers Men Mustard Yellow Printed Straight Kurta",
-          "Libas Women Mustard Yellow Solid Straight Kurta",
-          "Global Desi Women Mustard Yellow & White Printed Straight Kurta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Shree Women Mustard Yellow Solid Straight Kurta",
-          "Varanga Mustard Marigold Cotton Straight Kurta",
-          "HERE&NOW Women Mustard Yellow Bandhani Print Kurta with Sharara & Dupatta"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Shree Women Mustard Yellow Solid Straight Kurta",
-          "Varanga Mustard Marigold Cotton Straight Kurta",
-          "HERE&NOW Women Mustard Yellow Bandhani Print Kurta with Sharara & Dupatta"
-        ]
-      }
-    },
-    {
-      "query": "a-line skirt",
-      "relevant": 83,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.25,
-        "hit1": 0,
-        "rr": 0.16666666666666666,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Inddus Women Teal Blue & Golden Embroidered Maxi Flared Skirt",
-          "Bitterlime Women Pink Block Print Pleated Skirt",
-          "Aqua Blue Printed Flared Skirt"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "STREET 9 Blue Denim Pleated Mini A-Line Pure Cotton Skirt",
-          "Zastraa Black Flared A-Line Skirt",
-          "Marie Claire Women Black Ruched Flounce Hem A-Line Skirt"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "STREET 9 Blue Denim Pleated Mini A-Line Pure Cotton Skirt",
-          "Zastraa Black Flared A-Line Skirt",
-          "Marie Claire Women Black Ruched Flounce Hem A-Line Skirt"
-        ]
-      }
-    },
-    {
-      "query": "wide leg palazzo",
-      "relevant": 48,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.25,
-        "hit1": 0,
-        "rr": 0.16666666666666666,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Anouk Women Beige Solid Kurti with Palazzos",
-          "Anouk Women Off-White Solid Kurta with Palazzos",
-          "Ishin Women Pink Self Design Straight Palazzos"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "W Women Peach-Coloured & Golden Printed Wide Leg Palazzos",
-          "TAG 7 Women Green Solid Wide Leg Palazzos",
-          "W Women White Wide Leg Hem Design Palazzos"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "W Women Peach-Coloured & Golden Printed Wide Leg Palazzos",
-          "TAG 7 Women Green Solid Wide Leg Palazzos",
-          "W Women White Wide Leg Hem Design Palazzos"
-        ]
-      }
-    },
-    {
-      "query": "peach kurta with dupatta",
-      "relevant": 8,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.125,
-        "hit1": 0,
-        "rr": 0.3333333333333333,
-        "returned": 3,
-        "overBudget": null,
-        "top": [
-          "Banarasi Style Peach-Coloured & Blue Printed Dupatta",
-          "SUTRAM Peach-Coloured & Golden Zari Work Dupatta",
-          "Biba Women Peach-Coloured & Beige Embroidered Kurta with Churidar & Dupatta"
+          "AHIKA Women Off-White & Green Printed Kurta with Palazzos",
+          "Indo Era Women Off White & Pink Printed Sequinned Cotton Kurta with Palazzos & Dupatta",
+          "Vishudh Women Off White Embroidered Regular Pure Cotton Kurta with Palazzo"
         ]
       },
       "Vector search only (HNSW)": {
@@ -1326,27 +1000,27 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Libas Women Peach-Coloured & Sea Green Floral Embroidery Straight Kurta Palazzos Dupatta",
-          "Yufta Women Peach-Colour Ethnic Motifs Block Print Cotton Kurta with Palazzos & Dupatta",
-          "Indo Era Women Peach-Coloured Floral Yoke Design Kurta with Trousers & With Dupatta"
+          "Indo Era Classy Off White And Yellow Printed Kurta Set",
+          "House of Pataudi Women Off White Pure Cotton Kurta with Trousers & With Dupatta",
+          "Indo Era Tranquil Off White And Yellow Yoke Design Kurta Set"
         ]
       },
       "Hybrid (filters + HNSW)": {
-        "precision": 0.875,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Libas Women Peach-Coloured & Sea Green Floral Embroidery Straight Kurta Palazzos Dupatta",
-          "Yufta Women Peach-Colour Ethnic Motifs Block Print Cotton Kurta with Palazzos & Dupatta",
-          "Indo Era Women Peach-Coloured Floral Yoke Design Kurta with Trousers & With Dupatta"
+          "Indo Era Classy Off White And Yellow Printed Kurta Set",
+          "House of Pataudi Women Off White Pure Cotton Kurta with Trousers & With Dupatta",
+          "Indo Era Tranquil Off White And Yellow Yoke Design Kurta Set"
         ]
       }
     },
     {
-      "query": "grey jeans",
-      "relevant": 23,
+      "query": "beige trousers",
+      "relevant": 68,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -1355,9 +1029,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Roadster Women Alluring Grey Mid-Rise Boyfriend Fit Stretchable Jeans",
-          "High Star Women Grey Slim Fit Mid-Rise Clean Look Stretchable Jeans",
-          "High Star Women Grey Slim Fit Mid-Rise Clean Look Stretchable Jeans"
+          "MANGO Women Beige Knitted Solid Parallel Trousers",
+          "MANGO Women Beige Checked Straight Fit Pleated Trousers Comes with a Belt",
+          "H&M Women Beige Striped Wide Trousers"
         ]
       },
       "Vector search only (HNSW)": {
@@ -1367,9 +1041,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "max Women Grey Jeans",
-          "Pepe Jeans Grey Frisky Fit Jeans",
-          "People Women Grey Skinny Fit Mildly Distressed Jeans"
+          "Go Colors Women Beige Cotton Trousers",
+          "W Women Beige Regular Fit Solid Parallel Trousers",
+          "W Women Beige Slim Fit Solid Regular Cropped Trousers"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1379,15 +1053,15 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "max Women Grey Jeans",
-          "Pepe Jeans Grey Frisky Fit Jeans",
-          "People Women Grey Skinny Fit Mildly Distressed Jeans"
+          "Go Colors Women Beige Cotton Trousers",
+          "W Women Beige Regular Fit Solid Parallel Trousers",
+          "W Women Beige Slim Fit Solid Regular Cropped Trousers"
         ]
       }
     },
     {
-      "query": "purple top",
-      "relevant": 15,
+      "query": "mustard kurta",
+      "relevant": 41,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -1396,9 +1070,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "max Purple Solid Regular Top",
-          "Rigo Purple Tie and Dye Boxy Cotton Crop Top",
-          "plusS Trendy Purple and White Solid Wrapped Top"
+          "Libas Women Beige & Mustard Yellow Zari Woven Design Straight Kurta Trousers Dupatta",
+          "FASHOR Women Mustard Yellow Printed A-Line Pure Cotton Kurta with Trousers & Dupatta",
+          "Biba Women Mustard Yellow & Pink Floral Printed Pure Cotton Straight Kurta"
         ]
       },
       "Vector search only (HNSW)": {
@@ -1408,9 +1082,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "max Purple Solid Regular Top",
-          "H&M Purple Printed Cropped Top",
-          "CODE by Lifestyle Purple Floral Print Top"
+          "Varanga Mustard Marigold Cotton Straight Kurta",
+          "YASH GALLERY Women Plus Size Mustard Yellow Ethnic Printed Detail Keyhole Neck Kurta",
+          "HERE&NOW Women Mustard Yellow Bandhani Print Kurta with Sharara & Dupatta"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1420,15 +1094,97 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "max Purple Solid Regular Top",
-          "H&M Purple Printed Cropped Top",
-          "CODE by Lifestyle Purple Floral Print Top"
+          "Varanga Mustard Marigold Cotton Straight Kurta",
+          "YASH GALLERY Women Plus Size Mustard Yellow Ethnic Printed Detail Keyhole Neck Kurta",
+          "HERE&NOW Women Mustard Yellow Bandhani Print Kurta with Sharara & Dupatta"
         ]
       }
     },
     {
-      "query": "denim jumpsuit",
-      "relevant": 10,
+      "query": "a-line skirt",
+      "relevant": 260,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0.5,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Tokyo Talkies Women Olive Green A-Line Midi Skirts",
+          "Ed-a-Mamma Girls Blue Pure Cotton Denim A-Line Skirt",
+          "bebe Women Elder Berry AM-PM Solid Front Slit Pencil Skirt"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Albion Girls Peach Printed A-Line Skirts",
+          "TAG 7 Women Brown Solid Above Knee Length A-Line Skirts",
+          "STREET 9 Women Pink & White Printed A-line Smoked Skirt"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Albion Girls Peach Printed A-Line Skirts",
+          "TAG 7 Women Brown Solid Above Knee Length A-Line Skirts",
+          "STREET 9 Women Pink & White Printed A-line Smoked Skirt"
+        ]
+      }
+    },
+    {
+      "query": "wide leg palazzo",
+      "relevant": 141,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0.625,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Sangria Women Beige Pure Cotton Solid Flared Ethnic Palazzos",
+          "Shae by SASSAFRAS Women Burgundy & Golden Ethnic Motifs Printed Liva Palazzos",
+          "Clora Creation Women White & Green Pack of 2 Knitted Ethnic Palazzos"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "W Women Navy Wide Leg Solid Palazzos",
+          "Fabclub Women Off White Wide Leg Palazzos",
+          "TAG 7 Women Green Solid Wide Leg Palazzos"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "W Women Navy Wide Leg Solid Palazzos",
+          "Fabclub Women Off White Wide Leg Palazzos",
+          "TAG 7 Women Green Solid Wide Leg Palazzos"
+        ]
+      }
+    },
+    {
+      "query": "peach kurta with dupatta",
+      "relevant": 13,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 0,
@@ -1437,62 +1193,62 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "SASSAFRAS Sea Green and Black Colourblocked Smocked Jumpsuit",
-          "Tokyo Talkies Women Green Solid Capri Jumpsuit",
-          "Tokyo Talkies Women Black Solid Basic Jumpsuit"
+          "Dupatta Bazaar Peach-Coloured Embroidered Dupatta",
+          "Fabindia Peach-Coloured & Turquoise Blue Embroidered Cotton Silk Dupatta with Kantha Work",
+          "Dupatta Bazaar Peach-Coloured & Yellow Digital Printed Dupatta"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.875,
+        "precision": 0.75,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "SASSAFRAS Blue Denim Belted Jumpsuit",
-          "SASSAFRAS Women Blue Denim Pure Cotton Solid Tube Jumpsuit",
-          "MANGO Blue Pure Cotton Denim Jumpsuit with Belt"
+          "Ahalyaa Women Peach-Coloured Floral Printed Regular Sequinned Kurta with Palazzos & With Dupatta",
+          "Libas Women Peach-Coloured & Sea Green Floral Embroidery Straight Kurta Palazzos Dupatta",
+          "Indo Era Women Peach-Coloured Floral Embroidered Mirror Work Kurta with Trousers & Dupatta"
         ]
       },
       "Hybrid (filters + HNSW)": {
-        "precision": 0.875,
+        "precision": 0.75,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "SASSAFRAS Blue Denim Belted Jumpsuit",
-          "SASSAFRAS Women Blue Denim Pure Cotton Solid Tube Jumpsuit",
-          "MANGO Blue Pure Cotton Denim Jumpsuit with Belt"
+          "Ahalyaa Women Peach-Coloured Floral Printed Regular Sequinned Kurta with Palazzos & With Dupatta",
+          "Libas Women Peach-Coloured & Sea Green Floral Embroidery Straight Kurta Palazzos Dupatta",
+          "Indo Era Women Peach-Coloured Floral Embroidered Mirror Work Kurta with Trousers & Dupatta"
         ]
       }
     },
     {
-      "query": "pink kurta for girls",
-      "relevant": 9,
+      "query": "grey jeans",
+      "relevant": 74,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.625,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
-        "returned": 5,
-        "overBudget": null,
-        "top": [
-          "YK Girls Yellow & Pink Solid Kurta with Salwar and Waistcoat",
-          "YK Girls Pink Solid A-Line Kurta",
-          "YK Girls Pink & Gold-Toned Printed A-Line Kurta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 0.25,
-        "hit1": 0,
-        "rr": 0.3333333333333333,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "YK Girls Sea Green & Pink Printed Kurti with Sharara",
-          "W Women Pink Solid Straight Kurta",
-          "Biba Girls Pink Layered Kurta Set"
+          "bebe Women Charcoal Grey Solid Stretchable Jeans",
+          "max Women Grey Jeans",
+          "Chemistry Women Grey Solid High-Rise Slouchy Fit Clean Look Stretchable Jeans"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Levis Women Grey 501 Straight Fit High-Rise Light Fade Jeans",
+          "max Women Grey Jeans",
+          "Selvia Women Grey Skinny Fit Mildly Distressed Heavy Fade Stretchable Jeans"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1502,15 +1258,97 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Biba Girls Pink Layered Kurta Set",
-          "YK Girls Pink & Gold-Toned Printed A-Line Kurta",
-          "YK Girls Pink Solid A-Line Kurta"
+          "Levis Women Grey 501 Straight Fit High-Rise Light Fade Jeans",
+          "max Women Grey Jeans",
+          "Selvia Women Grey Skinny Fit Mildly Distressed Heavy Fade Stretchable Jeans"
+        ]
+      }
+    },
+    {
+      "query": "purple top",
+      "relevant": 44,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "H&M Purple Printed Cropped Top",
+          "DressBerry Women Purple & Orange Printed Top with Puff Sleeves",
+          "plusS Purple Ruffle Detail Shirt Style Victorian Top"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "max Purple Solid Regular Top",
+          "AND Women Solid Purple Top with Skirt",
+          "H&M Purple Printed Cropped Top"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "max Purple Solid Regular Top",
+          "AND Women Solid Purple Top with Skirt",
+          "H&M Purple Printed Cropped Top"
+        ]
+      }
+    },
+    {
+      "query": "denim jumpsuit",
+      "relevant": 15,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0,
+        "hit1": 0,
+        "rr": 0,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "ONLY Green & Pink Abstract Printed Basic Jumpsuit",
+          "max Women Pink & White Basic Jumpsuit",
+          "FOREVER 21 White & Blue Printed Jumpsuit"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Style Quotient Women Blue Denim Cotton Basic Jumpsuit",
+          "SASSAFRAS Blue Denim Belted Jumpsuit",
+          "H&M Women Blue V-Neck Denim Jumpsuit"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Style Quotient Women Blue Denim Cotton Basic Jumpsuit",
+          "SASSAFRAS Blue Denim Belted Jumpsuit",
+          "H&M Women Blue V-Neck Denim Jumpsuit"
         ]
       }
     },
     {
       "query": "black top under 900",
-      "relevant": 14,
+      "relevant": 32,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -1519,9 +1357,9 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "Tokyo Talkies Women Black Typography Printed Regular Top",
           "FOREVER 21 Black Fitted Crop Top",
-          "Roadster Black Round Neck Pure Cotton Top"
+          "Tokyo Talkies Women Black Solid Long Sleeves Crop Top",
+          "Jockey Women Black Pure Cotton Solid Tank Top"
         ]
       },
       "Vector search only (HNSW)": {
@@ -1531,9 +1369,9 @@
         "returned": 8,
         "overBudget": 8,
         "top": [
+          "Shae by SASSAFRAS Women Black Ikat Print Blouson Crop Top",
           "STREET 9 Black Net Blouson Crop Top",
-          "BIBA Black High-Low Top with Sheer Detail",
-          "Vishudh Women Black Printed A-Line Top"
+          "MBE Grey & Black Tie and Dye Print Keyhole Neck Peplum Top"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1543,15 +1381,15 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "Roadster Black High Slit Pure Cotton Top",
-          "Miaz Lifestyle Black Sleeveless Organic Cotton Fitted Top",
-          "Tokyo Talkies Women Stylish Black Abstract Top"
+          "Bronz Women Black Solid Sheer A-Line Pure Cotton Top",
+          "max Black Striped Shirt Style Top",
+          "Vishudh Stunning Black Embellished Top"
         ]
       }
     },
     {
       "query": "kurta between 2000 and 3000",
-      "relevant": 180,
+      "relevant": 214,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -1560,21 +1398,21 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "Fabindia Women Grey Checked Slim Fit A-Line Kurta",
-          "Vishudh Women Black & Off-White Checked Kurta with Palazzos",
-          "Shae by SASSAFRAS Women Navy Blue & Gold-Toned Floral Embroidered Velvet Kurta"
+          "Bewakoof Women White & Blue Printed Cotton Night Suit",
+          "KALINI Women Red Rayon Printed A-line Kurta",
+          "Juniper Plus Women Burgundy & Gold-Toned Ethnic Motifs Printed Indie Prints Liva Kurta"
         ]
       },
       "Vector search only (HNSW)": {
         "precision": 0.25,
         "hit1": 0,
-        "rr": 0.5,
+        "rr": 0.25,
         "returned": 8,
-        "overBudget": 1,
+        "overBudget": 2,
         "top": [
           "HERE&NOW Women Black & Silver Ethnic Motifs Printed Pure Cotton Kurta",
-          "Anubhutee Ethnic Geometry Khadi Print Kurta Set",
-          "Nayo Women Blue Abstrac Printed Straight Three Quarter Sleeves Kurta"
+          "HERE&NOW Women Yellow Ethnic Motifs Printed Kurta",
+          "HERE&NOW Women Blue Ethnic Motifs Printed Regular Kurta with Sharara & With Dupatta"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1592,7 +1430,7 @@
     },
     {
       "query": "white shorts",
-      "relevant": 16,
+      "relevant": 72,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -1601,9 +1439,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Harvard Women White & Navy Striped Regular Shorts with Belt",
-          "Tokyo Talkies Women White Solid Slim Fit Regular Shorts With Belt",
-          "Popnetic Women White & Pink Striped Striped Regular Fit Pure Cotton Shorts"
+          "HRX By Hrithik Roshan Racket sports Women Optic White & Peach-Coloured Colourblock Shorts",
+          "QUARANTINE Women Off-White Printed Regular Fit Regular Shorts",
+          "HERE&NOW Women Olive Green And White Checked High-Rise Regular Shorts"
         ]
       },
       "Vector search only (HNSW)": {
@@ -1613,9 +1451,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
+          "ONLY Women White Striped High-Rise Linen Shorts",
           "URBANIC Women White Cotton Wide Leg Denim Shorts",
-          "Tokyo Talkies Women White Solid Regular Shorts",
-          "Tokyo Talkies Women White Solid Slim Fit Regular Shorts With Belt"
+          "VividArtsy Women White Dyed Cotton Regular Shorts"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1625,67 +1463,67 @@
         "returned": 8,
         "overBudget": null,
         "top": [
+          "ONLY Women White Striped High-Rise Linen Shorts",
           "URBANIC Women White Cotton Wide Leg Denim Shorts",
-          "Tokyo Talkies Women White Solid Regular Shorts",
-          "Tokyo Talkies Women White Solid Slim Fit Regular Shorts With Belt"
+          "VividArtsy Women White Dyed Cotton Regular Shorts"
         ]
       }
     },
     {
       "query": "embroidered kurta for women",
-      "relevant": 96,
+      "relevant": 169,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0,
+        "precision": 0.125,
         "hit1": 0,
-        "rr": 0,
+        "rr": 0.3333333333333333,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Biba Women Green Printed A-Line Kurta",
-          "Libas Women Grey & Orange Checked Kurta with Palazzos",
-          "Libas Women Blue & White Striped Straight Kurta"
+          "Sangria Women Black Pure Cotton Kurta with Trousers",
+          "Sztori Women Plus Size Magenta Floral Printed Pure Cotton Kurta",
+          "Varanga Women Sea Green & White Bandhani Printed Georgette Kurta"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.875,
+        "precision": 0.75,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
           "FASHION DEPTH Women Black Ethnic Motifs Embroidered Kurta",
-          "FASHION DEPTH Women Sea Green Floral Embroidered Regular Sleeves Thread Work Kurta",
-          "Shae by SASSAFRAS Women Navy Blue & Gold-Toned Floral Embroidered Velvet Kurta"
+          "HERE&NOW Women Yellow Solid Floral Embroidery A-line Kurta",
+          "FASHION DEPTH Women Sea Green Floral Embroidered Regular Sleeves Thread Work Kurta"
         ]
       },
       "Hybrid (filters + HNSW)": {
-        "precision": 0.875,
+        "precision": 0.75,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
           "FASHION DEPTH Women Black Ethnic Motifs Embroidered Kurta",
-          "FASHION DEPTH Women Sea Green Floral Embroidered Regular Sleeves Thread Work Kurta",
-          "Shae by SASSAFRAS Women Navy Blue & Gold-Toned Floral Embroidered Velvet Kurta"
+          "HERE&NOW Women Yellow Solid Floral Embroidery A-line Kurta",
+          "FASHION DEPTH Women Sea Green Floral Embroidered Regular Sleeves Thread Work Kurta"
         ]
       }
     },
     {
       "query": "sleeveless top",
-      "relevant": 113,
+      "relevant": 372,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0,
-        "hit1": 0,
-        "rr": 0,
+        "precision": 0.25,
+        "hit1": 1,
+        "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Global Desi Women Off-White & Blue Printed Top",
-          "INDYA Women Purple Printed Fitted Top",
-          "Global Desi Women Blue Printed Kaftan Top"
+          "Taavi Women Brown Printed Accordion Pleats Peplum Top",
+          "LILL Women Maroon Top with Trousers",
+          "Kook N Keech Emoji Women Stunning Blue Graphic Frayed Denim Top"
         ]
       },
       "Vector search only (HNSW)": {
@@ -1695,27 +1533,27 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "H&M Women Black Seamless Sports Top",
-          "VividArtsy Lavender Sleeveless Fitted Top",
-          "AND Blue Ruffled Raglan Sleeve Regular Top"
+          "Marie Claire Off-White Floral Sleeveless Top With Shoulder Straps",
+          "98 Degree North Women Cream-Coloured cotton Pullover sleeveless top",
+          "VividArtsy Lavender Sleeveless Fitted Top"
         ]
       },
       "Hybrid (filters + HNSW)": {
-        "precision": 0.75,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "H&M Women Black Seamless Sports Top",
-          "VividArtsy Lavender Sleeveless Fitted Top",
-          "AND Blue Ruffled Raglan Sleeve Regular Top"
+          "Marie Claire Off-White Floral Sleeveless Top With Shoulder Straps",
+          "98 Degree North Women Cream-Coloured cotton Pullover sleeveless top",
+          "VividArtsy Lavender Sleeveless Fitted Top"
         ]
       }
     },
     {
       "query": "green skirt",
-      "relevant": 44,
+      "relevant": 125,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -1724,9 +1562,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Tokyo Talkies Women Olive Green Coloured Solid Slim-Fit A-Line Mini Skirt",
-          "Jaipur Kurti Women Green & Peach-Colored Printed Flared Maxi Skirt",
-          "Berrylush Sea Green & Blue Floral Printed Wrap Midi Skirt"
+          "Tokyo Talkies Women Olive Green A-Line Midi Skirts",
+          "SASSAFRAS Women Green Solid Side Slit Midi Skirt",
+          "Studio Shringaar Green Flared Maxi Skirt"
         ]
       },
       "Vector search only (HNSW)": {
@@ -1738,7 +1576,7 @@
         "top": [
           "STREET 9 Women Fluorescent Green Solid Straight Pure Cotton Skirt",
           "FableStreet Green Flared Midi Skirt",
-          "INDYA Women Green Embellished Flared Maxi Skirt"
+          "BoStreet Women Green Solid Straight A-Line Skirt"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1750,13 +1588,13 @@
         "top": [
           "STREET 9 Women Fluorescent Green Solid Straight Pure Cotton Skirt",
           "FableStreet Green Flared Midi Skirt",
-          "INDYA Women Green Embellished Flared Maxi Skirt"
+          "BoStreet Women Green Solid Straight A-Line Skirt"
         ]
       }
     },
     {
       "query": "rust kurta",
-      "relevant": 17,
+      "relevant": 13,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 1,
@@ -1765,21 +1603,21 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Varanga Women Rust Brown & Beige Floral Screen Printed Pure Cotton A-Line Kurta",
-          "DEYANN Men Rust & Cream-Coloured Solid Kurta with Dhoti Pants",
-          "GERUA Women Rust Brown Solid Straight Kurta"
+          "AHIKA Women Olive Brown & Rust Orange Printed Pure Cotton Kurta with Trousers & Dupatta",
+          "Indo Era Women Rust Orange Ethnic Yoke Design Liva Kurta with Palazzos & With Dupatta",
+          "MABISH by Sonal Jain Women Rust Ethnic Motifs Printed Regular Kurta with Palazzos"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 1,
+        "precision": 0.75,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Dazzio Men Rust Solid Straight Kurta",
-          "VASTRAMAY Men Rust & Beige Solid Kurta with Patiala",
-          "GERUA Women Rust Brown Solid Straight Kurta"
+          "max Women Rust Kurta",
+          "max Women Rust Ethnic Motifs Printed Kurta",
+          "KETCH Women Rust Brown & White Geometric Printed Kurta"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1789,78 +1627,37 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Dazzio Men Rust Solid Straight Kurta",
-          "VASTRAMAY Men Rust & Beige Solid Kurta with Patiala",
-          "GERUA Women Rust Brown Solid Straight Kurta"
-        ]
-      }
-    },
-    {
-      "query": "layered maxi dress",
-      "relevant": 8,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 0,
-        "hit1": 0,
-        "rr": 0,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Anouk Women Beige & Blue Indigo Printed A-Line Dress",
-          "Inddus Women Green Printed Maxi Dress",
-          "Nayo Women Blue & White Printed Maxi Dress"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Shree Women Black Printed Layered Maxi Dress",
-          "Libas Women Beige & White Solid Layered Maxi Dress",
-          "Libas Women Blue & Orange Layered Maxi Dress"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Shree Women Black Printed Layered Maxi Dress",
-          "Libas Women Beige & White Solid Layered Maxi Dress",
-          "Libas Women Blue & Orange Layered Maxi Dress"
+          "max Women Rust Kurta",
+          "max Women Rust Ethnic Motifs Printed Kurta",
+          "KETCH Women Rust Brown & White Geometric Printed Kurta"
         ]
       }
     },
     {
       "query": "red top for women",
-      "relevant": 16,
+      "relevant": 103,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
+        "precision": 0.75,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Bhama Couture Women Red & White Striped A-Line Top",
-          "ONLY Women Rust Red Solid Gathered Peplum Top with Tie-Up Neck",
-          "Sangria Women Red Mandarin Collar Bell Sleeves Pure Cotton Top"
+          "Sangria Red & Green Print Shirt Style Top",
+          "INDYA Women Black Embroidered Crop Top",
+          "bebe Persian Red Season Staples Brand Logo Embellished One Shoulder Top"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.75,
+        "precision": 0.875,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
           "STREET 9 Women Gorgeous Red Solid Top",
-          "InWeave Women Red Striped A-Line Top",
+          "BoStreet Women Red Top with Shorts",
           "STREET 9 Women Pretty Pink Solid Top"
         ]
       },
@@ -1872,78 +1669,37 @@
         "overBudget": null,
         "top": [
           "STREET 9 Women Gorgeous Red Solid Top",
-          "InWeave Women Red Striped A-Line Top",
-          "Bhama Couture Women Red & White Striped A-Line Top"
-        ]
-      }
-    },
-    {
-      "query": "blue kurta for men",
-      "relevant": 82,
-      "parser": "rules",
-      "Filters only (smart-search, bugs fixed)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "RAJUBHAI HARGOVINDAS Men Navy Blue Solid Straight Kurta",
-          "British Club Men Blue Solid Straight Kurta",
-          "Ethnicity Men Blue Solid A-Line Kurta"
-        ]
-      },
-      "Vector search only (HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Freehand Men Blue Straight Kurta",
-          "Freehand Men Blue Printed Straight Kurta",
-          "Freehand Men Blue Solid Straight Kurta"
-        ]
-      },
-      "Hybrid (filters + HNSW)": {
-        "precision": 1,
-        "hit1": 1,
-        "rr": 1,
-        "returned": 8,
-        "overBudget": null,
-        "top": [
-          "Freehand Men Blue Straight Kurta",
-          "Freehand Men Blue Printed Straight Kurta",
-          "Freehand Men Blue Solid Straight Kurta"
+          "BoStreet Women Red Top with Shorts",
+          "BoStreet Women Red Off-Shoulder Bardot Top"
         ]
       }
     },
     {
       "query": "printed palazzos under 1000",
-      "relevant": 21,
+      "relevant": 20,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 0.25,
         "hit1": 0,
-        "rr": 0.16666666666666666,
+        "rr": 0.25,
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "W Women Cream-Coloured Solid Palazzos",
-          "Varanga Women Pink Flared Solid Palazzos",
-          "Ishin Women Pink Self Design Straight Palazzos"
+          "TWIN BIRDS Women Purple Solid Wide Leg Palazzos",
+          "GRACIT Women Purple Solid Flared Palazzo",
+          "Go Colors Women Red Solid Wrinkle Resistant Wide Leg Palazzos"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.375,
-        "hit1": 0,
-        "rr": 0.3333333333333333,
+        "precision": 0.125,
+        "hit1": 1,
+        "rr": 1,
         "returned": 8,
-        "overBudget": 5,
+        "overBudget": 7,
         "top": [
-          "Anouk Women Multicoloured Floral Printed Sequinned Kurta with Palazzos",
-          "Clora Creation Women Black & Gold-Coloured Printed Flared Palazzos",
-          "Naari Women Orange Straight Printed Palazzos"
+          "max Women Gold-Toned Printed Cropped Palazzos",
+          "GRACIT Women Red & Beige Palazzos Pack of 2",
+          "GRACIT Women Black & White Floral Printed Ethnic Palazzos"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1953,26 +1709,26 @@
         "returned": 8,
         "overBudget": 0,
         "top": [
-          "Naari Women Orange Straight Printed Palazzos",
-          "Melange by Lifestyle Women Green Ethnic Motifs Printed Cropped Palazzos",
-          "Clora Creation Women Beige Flared Printed Palazzos"
+          "max Women Gold-Toned Printed Cropped Palazzos",
+          "max Women Blue Printed Kurti with Palazzos",
+          "Vishudh Women Navy Blue Printed Straight Palazzos"
         ]
       }
     },
     {
       "query": "flared skirt",
-      "relevant": 191,
+      "relevant": 510,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0.875,
-        "hit1": 1,
-        "rr": 1,
+        "precision": 0.25,
+        "hit1": 0,
+        "rr": 0.5,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Inddus Women Teal Blue & Golden Embroidered Maxi Flared Skirt",
-          "Bitterlime Women Pink Block Print Pleated Skirt",
-          "Aqua Blue Printed Flared Skirt"
+          "Tokyo Talkies Women Olive Green A-Line Midi Skirts",
+          "Ed-a-Mamma Girls Blue Pure Cotton Denim A-Line Skirt",
+          "bebe Women Elder Berry AM-PM Solid Front Slit Pencil Skirt"
         ]
       },
       "Vector search only (HNSW)": {
@@ -1982,9 +1738,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Cream Printed Flared Skirt",
-          "W Women Off White & Black Printed Flared Maxi Skirt",
-          "Cottinfab Women Brown Solid Crinkled Flared Skirt"
+          "PATRORNA Women Red Flared Printed Skirts",
+          "BoStreet Women Maroon Flared Skirts",
+          "BoStreet Women Burgundy Solid Flared Skirts"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -1994,56 +1750,56 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Cream Printed Flared Skirt",
-          "W Women Off White & Black Printed Flared Maxi Skirt",
-          "Cottinfab Women Brown Solid Crinkled Flared Skirt"
+          "PATRORNA Women Red Flared Printed Skirts",
+          "BoStreet Women Maroon Flared Skirts",
+          "BoStreet Women Burgundy Solid Flared Skirts"
         ]
       }
     },
     {
       "query": "striped top",
-      "relevant": 26,
+      "relevant": 76,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
-        "precision": 0,
+        "precision": 0.125,
         "hit1": 0,
-        "rr": 0,
+        "rr": 0.25,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Global Desi Women Off-White & Blue Printed Top",
-          "INDYA Women Purple Printed Fitted Top",
-          "Global Desi Women Blue Printed Kaftan Top"
+          "Taavi Women Brown Printed Accordion Pleats Peplum Top",
+          "LILL Women Maroon Top with Trousers",
+          "Kook N Keech Emoji Women Stunning Blue Graphic Frayed Denim Top"
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.875,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "SASSAFRAS Green and White Striped Smocked Top",
-          "HERE&NOW White Striped Shirt Style Top",
-          "Miss Chase Maroon Striped Pure Cotton Top"
+          "W Women Yellow Striped Top with Tiered Skirt",
+          "SASSAFRAS Women Gorgeous Red Horizontal Stripes Top",
+          "InWeave Women Red Striped A-Line Top"
         ]
       },
       "Hybrid (filters + HNSW)": {
-        "precision": 0.875,
+        "precision": 1,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
-          "SASSAFRAS Green and White Striped Smocked Top",
-          "HERE&NOW White Striped Shirt Style Top",
-          "Miss Chase Maroon Striped Pure Cotton Top"
+          "W Women Yellow Striped Top with Tiered Skirt",
+          "SASSAFRAS Women Gorgeous Red Horizontal Stripes Top",
+          "InWeave Women Red Striped A-Line Top"
         ]
       }
     },
     {
       "query": "anarkali kurta",
-      "relevant": 60,
+      "relevant": 111,
       "parser": "rules",
       "Filters only (smart-search, bugs fixed)": {
         "precision": 0,
@@ -2052,9 +1808,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Ethnicity Men Blue Solid A-Line Kurta",
-          "612 league Boys Red & Beige Solid Kurta with Churidar and Waistcoat",
-          "The Indian Garage Co Men Blue & White Printed A-Line Kurta"
+          "Sangria Women Black Pure Cotton Kurta with Trousers",
+          "Sztori Women Plus Size Magenta Floral Printed Pure Cotton Kurta",
+          "Varanga Women Sea Green & White Bandhani Printed Georgette Kurta"
         ]
       },
       "Vector search only (HNSW)": {
@@ -2064,9 +1820,9 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Bhama Couture Women Purple & Gold-Toned Block Print Anarkali Kurta",
-          "KALINI Women Blue Ethnic Motifs Printed Floral Anarkali Kurta",
-          "KALINI Women Grey Ethnic Motifs Embroidered Anarkali Kurta"
+          "Lee Moda Women Multicoloured & xiketic Ethnic Motifs Printed Thread Work Indie Prints Anarkali Kurta",
+          "Stylum Women Blue Ethnic Motifs Printed Anarkali Kurta",
+          "Bhama Couture Women Purple & Gold-Toned Block Print Anarkali Kurta"
         ]
       },
       "Hybrid (filters + HNSW)": {
@@ -2076,9 +1832,255 @@
         "returned": 8,
         "overBudget": null,
         "top": [
-          "Bhama Couture Women Purple & Gold-Toned Block Print Anarkali Kurta",
-          "KALINI Women Blue Ethnic Motifs Printed Floral Anarkali Kurta",
-          "KALINI Women Grey Ethnic Motifs Embroidered Anarkali Kurta"
+          "Lee Moda Women Multicoloured & xiketic Ethnic Motifs Printed Thread Work Indie Prints Anarkali Kurta",
+          "Stylum Women Blue Ethnic Motifs Printed Anarkali Kurta",
+          "Bhama Couture Women Purple & Gold-Toned Block Print Anarkali Kurta"
+        ]
+      }
+    },
+    {
+      "query": "banarasi silk saree for a wedding",
+      "relevant": 94,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0.125,
+        "hit1": 0,
+        "rr": 0.5,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Mitera Yellow & Red Bandhani Saree",
+          "MONJOLIKA FASHION Magenta & Golden Floral Zari Pure Silk Banarasi Saree",
+          "Sangria Burgundy & Gold-Toned Embroidered Pure Georgette Saree"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 0.75,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Silk Land Green & Gold-Toned Floral Pure Silk Banarasi Saree",
+          "Silk Land Black & Golden Ethnic Motifs Zari Pure Silk Banarasi Saree",
+          "Silk Land Navy Blue Ethnic Motifs Zari Pure Silk Banarasi Saree"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Silk Land Green & Gold-Toned Floral Pure Silk Banarasi Saree",
+          "Silk Land Black & Golden Ethnic Motifs Zari Pure Silk Banarasi Saree",
+          "Silk Land Navy Blue Ethnic Motifs Zari Pure Silk Banarasi Saree"
+        ]
+      }
+    },
+    {
+      "query": "red lehenga under 5000",
+      "relevant": 62,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": 0,
+        "top": [
+          "Bitiya by Bhama Girls Red & Mustard Yellow Woven Design Gota Patti Ready to Wear Lehenga",
+          "SAKA DESIGNS Girls Red & Yellow Printed Ready to Wear Lehenga & Blouse With Dupatta",
+          "Ode by House of Pataudi Red Flower Bazaar Ready to Wear Lehenga Choli"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 0.125,
+        "hit1": 0,
+        "rr": 0.16666666666666666,
+        "returned": 8,
+        "overBudget": 7,
+        "top": [
+          "Chhabra 555 Mustard Yellow & Red Semi-Stitched Banarasi Brocade Silk Lehenga Set",
+          "Chhabra 555 Pretty Pink Made To Measure Lehenga Choli with Dupatta",
+          "Chhabra 555 Yellow & Red Beads and Stones Kalamkari Semi-Stitched Lehenga & Unstitched Blouse With Dupatta"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": 0,
+        "top": [
+          "Campana Girls Grey & Red Floral Lehenga Set",
+          "House of Pataudi Girls Red Pure Cotton Printed Ready to Wear Lehenga & Blouse With Dupatta",
+          "White World Girls Yellow & Red Embroidered Mirror Work Ready to Wear Lehenga & Choli"
+        ]
+      }
+    },
+    {
+      "query": "black denim jacket for women",
+      "relevant": 26,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0.125,
+        "hit1": 0,
+        "rr": 0.14285714285714285,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Fort Collins Black Faux Leather Jacket",
+          "Puma Women Black White Brand Logo Sporty Jacket",
+          "Allen Solly Woman Women Black Geometric Longline Tailored Jacket"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "People Women Black Solid Denim Jacket",
+          "FOSH Women Black Washed Crop Denim Jacket",
+          "ONLY Women Black french middle red purple Denim Jacket"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "People Women Black Solid Denim Jacket",
+          "FOSH Women Black Washed Crop Denim Jacket",
+          "ONLY Women Black french middle red purple Denim Jacket"
+        ]
+      }
+    },
+    {
+      "query": "grey sweatshirt under 1000",
+      "relevant": 1,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0,
+        "hit1": 0,
+        "rr": 0,
+        "returned": 8,
+        "overBudget": 0,
+        "top": [
+          "Sugr Women Grey Dipped Hem Heathered Shrugs",
+          "max Women Grey Jeans",
+          "N-Gal Women Grey Solid Velvet Pencil Mini Skirt"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 1,
+        "hit1": 0,
+        "rr": 0.25,
+        "returned": 8,
+        "overBudget": 7,
+        "top": [
+          "SASSAFRAS Women Grey Printed Sweatshirt",
+          "PERFKT-U Women Grey Self Design Sweatshirt",
+          "ONLY Women Grey Printed Sweatshirt"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 1,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": 0,
+        "top": [
+          "max Women Grey Printed Round Neck Sweatshirt",
+          "max Women Charcoal Grey Printed Loose Fit Culottes Trousers",
+          "People Women Grey Solid Sporty Jacket"
+        ]
+      }
+    },
+    {
+      "query": "printed co-ord set",
+      "relevant": 70,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0,
+        "hit1": 0,
+        "rr": 0,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "MISH Blue Culottes & Fitted Crop Shirt Co-Ord Set",
+          "Tokyo Talkies Women Purple Solid Co-ords",
+          "The Roadster Lifestyle Co Women Green Self Design Co-Ord Set"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 0.875,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "JC Collection Women White & Black Printed Co-ords Set",
+          "JC Collection Women Green & Red Printed Co-ords Set",
+          "SCORPIUS Women Pink Printed Co-Ord Set"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 0.875,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "JC Collection Women White & Black Printed Co-ords Set",
+          "JC Collection Women Green & Red Printed Co-ords Set",
+          "SCORPIUS Women Pink Printed Co-Ord Set"
+        ]
+      }
+    },
+    {
+      "query": "white cotton dupatta",
+      "relevant": 104,
+      "parser": "rules",
+      "Filters only (smart-search, bugs fixed)": {
+        "precision": 0.375,
+        "hit1": 0,
+        "rr": 0.25,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Dupatta Bazaar Blue & White Printed Dupatta",
+          "Get Wrapped Purple & White Printed Dupatta",
+          "Dupatta Bazaar Yellow & White Ethnic Motifs Embroidered Dupatta with Chikankari"
+        ]
+      },
+      "Vector search only (HNSW)": {
+        "precision": 0.75,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Fabindia White & Golden Embroidered Cotton Silk Dupatta",
+          "W White & Blue Embroidered Dupatta",
+          "W Navy Blue & White Printed Pure Cotton Dupatta"
+        ]
+      },
+      "Hybrid (filters + HNSW)": {
+        "precision": 0.75,
+        "hit1": 1,
+        "rr": 1,
+        "returned": 8,
+        "overBudget": null,
+        "top": [
+          "Fabindia White & Golden Embroidered Cotton Silk Dupatta",
+          "W White & Blue Embroidered Dupatta",
+          "W Navy Blue & White Printed Pure Cotton Dupatta"
         ]
       }
     }

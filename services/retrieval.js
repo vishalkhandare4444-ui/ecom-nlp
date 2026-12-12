@@ -8,8 +8,9 @@ const EMBEDDING_SERVICE_URL = process.env.EMBEDDING_SERVICE_URL || 'http://local
 const MIN_RESULTS = 3;
 // If even the best hit scores below this cosine similarity, the request is
 // treated as "not in the catalog" (e.g. "laptop" in a fashion store). Chosen
-// from eval/queries.json: answerable queries' best hit scored >= 0.657 and
-// out-of-catalog requests <= 0.617 with BAAI/bge-small-en-v1.5.
+// from eval/queries.json on the 14,223-product catalog: answerable queries'
+// best hit scored >= 0.664 and non-fashion requests <= 0.619 (thin margin)
+// with BAAI/bge-small-en-v1.5.
 const MIN_SCORE = Number(process.env.RETRIEVAL_MIN_SCORE || 0.62);
 
 async function vectorSearch(question, k, allowedIds) {
