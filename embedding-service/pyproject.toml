@@ -1,0 +1,15 @@
+[project]
+name = "embedding-service"
+version = "0.1.0"
+description = "Embedding + HNSW vector search service for the ecom-nlp RAG shopping assistant"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.0",
+    "hnswlib>=0.8.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "requests>=2.34.2",
+    "sentence-transformers>=6.3.0",
+    "uvicorn[standard]>=0.56.0",
+]

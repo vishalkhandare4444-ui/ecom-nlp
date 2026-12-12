@@ -1,15 +1,108 @@
 # E-commerce NLP Search Backend
 
-A Node.js backend service that provides natural language product search using Google's Gemini AI and MongoDB.
+A Node.js backend service that provides natural language product search using Google's Gemini AI and MongoDB, plus a **RAG shopping assistant** over 3,553 real Myntra products.
 
 ## Features
 
-- 🧠 **Natural Language Processing** with Google Gemini AI
+- 💬 **RAG Shopping Assistant**: hybrid retrieval (MongoDB filters + HNSW vector search) with grounded Gemini answers ([details](#rag-shopping-assistant))
+- 🧠 **Natural Language Processing** with Google Gemini AI, plus a rule-based fallback parser
 - 🔍 **Smart Product Search** with intelligent query parsing
 - 📊 **MongoDB Integration** with optimized search indexes
 - 🚀 **RESTful API** with Express.js
-- 📦 **20 Sample Products** across multiple categories
+- 📦 **3,553 real Myntra products** (or the original 20 sample products via `npm run seed`)
 - 🎯 **Context-Aware Search** understanding intent, features, and use cases
+
+## RAG Shopping Assistant
+
+Ask in plain language ("black kurta for women under ₹1500 for Diwali") and get an answer that recommends real products from the catalog, each cited by id, with no invented items.
+
+```
+Question ─► POST /api/assistant (Express)
+   │
+   ├─1. Parse      services/nlp.js        Gemini → { budget, type, colour, audience, occasion }
+   │                                       (rule-based parser if no key or Gemini fails)
+   ├─2. Retrieve   services/retrieval.js  MongoDB pre-filter on the hard constraints
+   │                                       → embedding-service: HNSW search restricted to those ids
+   │                                       → relax occasion, then type, if < 3 match
+   │                                       → "not in catalog" if the best hit scores < 0.62
+   ├─3. Augment    services/ragPrompt.js  question + top 8 products with ids, prices, features
+   ├─4. Generate   services/assistant.js  Gemini, temperature 0.2, answer ONLY from those products
+   └─5. Guard      groundedness guard     drop any cited id that was not retrieved
+                                           fallback: closest matches if Gemini is down
+```
+
+| Piece | Where |
+|---|---|
+| Catalog build (2 public Myntra datasets → 3,553 products) | `embedding-service/prepare_catalog.py` → `data/catalog.json` |
+| Embeddings (`BAAI/bge-small-en-v1.5`, 384-dim) + HNSW index (hnswlib, M=16, ef_construction=200, ef=64) | `embedding-service/build_index.py`, `embedding-service/app.py` |
+| Hybrid retrieval | `services/retrieval.js` |
+| Prompt, generation, groundedness guard, retry + fallback | `services/ragPrompt.js`, `services/assistant.js` |
+| API | `POST /api/assistant` in `routes/assistant.js` |
+| Chat panel | `frontend/src/components/ShoppingAssistant.js` |
+| Evaluation | `eval/rag_eval.js`, `eval/queries.json`, `eval/relevance.js` → `eval/results.md` |
+| Unit tests | `test/assistant.test.js` (`npm test`) |
+
+### Results
+
+From [`eval/results.md`](eval/results.md): 50 shopping queries plus 6 the catalog can't satisfy, top 8 results each. A product is relevant only if it meets *every* constraint in the query (type, audience, colour, budget, occasion, keywords such as "floral" or "high-rise"). The grader is `eval/relevance.js`, which shares no code with the retrieval service.
+
+| System | Precision@8 | Hit@1 | Results over budget | Correct "nothing fits" |
+|---|---|---|---|---|
+| Filters only (smart-search, bugs fixed) | 60.4% | 64.0% | 0.0% | 66.7% |
+| Vector search only (HNSW) | 66.5% | 72.0% | 65.4% | 0.0% |
+| **Hybrid (filters + HNSW)** | **93.5%** | **98.0%** | **0.0%** | **100.0%** |
+
+Hybrid retrieval takes a median of 20 ms (p95 25 ms) on a laptop CPU with local MongoDB. Pure vector search ranks well on meaning but ignores budgets: 65% of its results for queries with a budget were over it. Filters alone respect budgets but can't rank by meaning.
+
+**Limitations, stated plainly:**
+- These numbers use the rule-based query parser. Set `GEMINI_API_KEY` and run `npm run eval` to measure Gemini parsing, answer groundedness and end-to-end latency, which this run did not cover.
+- The query parser vocabulary, the relevance grader and the 0.62 "not in catalog" threshold were all written against this same query set. A held-out query set is the next step.
+- The catalog is mostly women's ethnic and western wear, because that's what the public datasets contain.
+
+Two bugs in the existing smart-search (`routes/search.js`) were fixed along the way. It OR-ed the subcategory with the broad category, so every clothing item matched "kurta". And its audience regex `/men/` also matched "women".
+
+### Run it locally
+
+```bash
+# 1. MongoDB
+docker run -d --name ecom-nlp-mongo -p 27017:27017 mongo:7
+
+# 2. Config
+cp config.env.example config.env        # add GEMINI_API_KEY for written answers
+
+# 3. Catalog, index and embedding service (Python 3.12+, uv)
+cd embedding-service
+uv sync
+uv run python prepare_catalog.py        # optional: data/catalog.json is committed
+uv run python build_index.py            # ~10 s on a laptop CPU
+uv run uvicorn app:app --port 8001      # leave running
+cd ..
+
+# 4. Backend
+npm install
+npm run seed:catalog
+npm start                               # http://localhost:5000
+
+# 5. Frontend (another terminal)
+cd frontend && npm install && npm start
+
+# Evaluation and tests
+npm run eval
+npm test
+```
+
+```bash
+curl -X POST http://localhost:5000/api/assistant \
+  -H 'Content-Type: application/json' \
+  -d '{"question": "blue jeans for women under 1200"}'
+```
+
+The response includes `answer`, the cited `products`, `retrieved_ids`, `dropped_ids` (hallucinated ids the guard removed), `relaxed_filters`, `fallback` and `latency_ms`. Send `history` (the last few `{role, content}` turns) and follow-ups like "show cheaper ones" are rewritten into a standalone query first.
+
+### Data
+
+- [`Gssmc/myntra_dataset`](https://huggingface.co/datasets/Gssmc/myntra_dataset) (MIT): size variants deduplicated to one product each.
+- [`gatech-scheller-ai-in-business/myntra-products`](https://huggingface.co/datasets/gatech-scheller-ai-in-business/myntra-products) (Apache-2.0).
 
 ## Quick Start
 

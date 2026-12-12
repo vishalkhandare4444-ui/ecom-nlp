@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ProductList from '../components/ProductList';
 import SearchBar from '../components/SearchBar';
+import ShoppingAssistant from '../components/ShoppingAssistant';
 import { searchAPI } from '../services/api';
 import './Home.css';
 
@@ -44,6 +45,7 @@ const Home = ({ onProductClick }) => {
         <SearchBar onSearch={handleSearch} />
         <ProductList products={products} loading={loading} onProductClick={onProductClick} />
       </div>
+      <ShoppingAssistant onProductClick={onProductClick} />
     </div>
   );
 };

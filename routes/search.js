@@ -61,7 +61,9 @@ router.post('/smart-search', async (req, res) => {
 // Get all products (for testing)
 router.get('/all-products', async (req, res) => {
   try {
-    const products = await Product.find({}).sort({ name: 1 });
+    // The catalog has 3,500+ products: return one page (default 48) instead of everything.
+    const limit = Math.min(Number(req.query.limit) || 48, 200);
+    const products = await Product.find({}).sort({ inStock: -1, name: 1 }).limit(limit);
     res.json({
       success: true,
       results: products,
@@ -104,29 +106,20 @@ function buildSearchQuery(parsed) {
   let query = {};
   let conditions = [];
   
-  // Category and Subcategory matching
-  if (parsed.category || parsed.subcategory) {
-    let categoryConditions = [];
-    
-    // Match main category if provided
-    if (parsed.category) {
-      const categoryPattern = parsed.category.replace(/\s+/g, '[-\\s]');
-      categoryConditions.push({ category: new RegExp(categoryPattern, 'i') });
-    }
-    
-    // Match subcategory (prefer specific subcategory over category)
-    const subcategoryToMatch = parsed.subcategory || parsed.category;
-    if (subcategoryToMatch) {
-      const subcategoryPattern = subcategoryToMatch.replace(/\s+/g, '[-\\s]');
-      categoryConditions.push({ subcategory: new RegExp(subcategoryPattern, 'i') });
-    }
-    
-    // Use OR logic: match either category OR subcategory
-    if (categoryConditions.length > 0) {
-      conditions.push({
-        $or: categoryConditions
-      });
-    }
+  // Category and Subcategory matching. A specific subcategory ("kurta") must
+  // match on its own: OR-ing it with a broad category ("clothing") let every
+  // clothing item through and ignored the product type.
+  if (parsed.subcategory) {
+    const subcategoryPattern = parsed.subcategory.replace(/\s+/g, '[-\\s]');
+    conditions.push({ subcategory: new RegExp(subcategoryPattern, 'i') });
+  } else if (parsed.category) {
+    const categoryPattern = parsed.category.replace(/\s+/g, '[-\\s]');
+    conditions.push({
+      $or: [
+        { category: new RegExp(categoryPattern, 'i') },
+        { subcategory: new RegExp(categoryPattern, 'i') }
+      ]
+    });
   }
   
   // Features matching
@@ -171,11 +164,11 @@ function buildSearchQuery(parsed) {
     });
   }
   
-  // Target audience matching
+  // Target audience matching. Whole words only: /men/ also matched "women".
   if (parsed.targetAudience && parsed.targetAudience.length > 0) {
     conditions.push({
-      targetAudience: { 
-        $in: parsed.targetAudience.map(audience => new RegExp(audience, 'i'))
+      targetAudience: {
+        $in: parsed.targetAudience.map(audience => new RegExp(`\\b${audience}\\b`, 'i'))
       }
     });
   }
@@ -201,3 +194,4 @@ function buildSearchQuery(parsed) {
 }
 
 module.exports = router;
+module.exports.buildSearchQuery = buildSearchQuery;

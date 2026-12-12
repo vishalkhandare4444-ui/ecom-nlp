@@ -6,6 +6,7 @@ require('dotenv').config({ path: './config.env' });
 const authRoutes = require('./routes/auth');
 const mathRoutes = require('./routes/math');
 const searchRoutes = require('./routes/search');
+const assistantRoutes = require('./routes/assistant');
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use((req, res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/math', mathRoutes);
 app.use('/api/search', searchRoutes);
+app.use('/api/assistant', assistantRoutes);
 // Health check endpoint
 app.get('/', (req, res) => {
   res.json({ 
@@ -31,6 +33,7 @@ app.get('/', (req, res) => {
     version: '1.0.0',
     endpoints: {
       smartSearch: 'POST /api/search/smart-search',
+      assistant: 'POST /api/assistant',
       allProducts: 'GET /api/search/all-products',
       categorySearch: 'GET /api/search/category/:category'
     },
@@ -69,6 +72,7 @@ app.use('*', (req, res) => {
       'GET /',
       'GET /api',
       'POST /api/search/smart-search',
+      'POST /api/assistant',
       'GET /api/search/all-products',
       'GET /api/search/category/:category',
       'POST /api/math/sum'

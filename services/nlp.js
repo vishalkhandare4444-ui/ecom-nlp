@@ -1,12 +1,22 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+const vocab = require('./queryVocabulary');
+
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
 class NLPService {
   constructor() {
-    this.genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    this.model = this.genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    this.enabled = Boolean(process.env.GEMINI_API_KEY);
+    if (this.enabled) {
+      this.genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+      this.model = this.genAI.getGenerativeModel({ model: GEMINI_MODEL });
+    }
   }
 
   async parseQuery(userQuery) {
+    if (!this.enabled) {
+      return this.fallbackParse(userQuery);
+    }
+
     const prompt = `
       You are an e-commerce search query analyzer. Analyze the following search query and extract structured information.
       
@@ -35,6 +45,12 @@ class NLPService {
       
       Query: "macbook for college student"
       Response: {"category": "electronics", "subcategory": "laptop", "features": [], "priceRange": {"min": 0, "max": 0}, "brand": "apple", "useCases": ["study", "college"], "occasions": ["education"], "targetAudience": ["students"], "keywords": ["macbook", "college", "student"], "intent": "buy"}
+
+      Query: "black kurta for women under ₹1500 for diwali"
+      Response: {"category": "clothing", "subcategory": "kurta", "features": ["black"], "priceRange": {"min": 0, "max": 1500}, "brand": "", "useCases": [], "occasions": ["festive"], "targetAudience": ["women"], "keywords": ["black", "kurta", "women", "diwali"], "intent": "buy"}
+
+      Prices are plain numbers in the store's currency (rupees); ignore currency symbols.
+      Put colours in "features".
     `;
 
     try {
@@ -78,32 +94,45 @@ class NLPService {
       occasions: Array.isArray(parsed.occasions) ? parsed.occasions : [],
       targetAudience: Array.isArray(parsed.targetAudience) ? parsed.targetAudience : [],
       keywords: Array.isArray(parsed.keywords) ? parsed.keywords : [],
-      intent: parsed.intent || "buy"
+      intent: parsed.intent || "buy",
+      parser: 'gemini'
     };
   }
 
+  // Rule-based parser: used when no Gemini key is configured or Gemini fails.
   fallbackParse(query) {
-    const words = query.toLowerCase().split(' ').filter(word => word.length > 2);
-    
-    // Basic price extraction
-    const priceMatch = query.match(/under\s+\$?(\d+)|below\s+\$?(\d+)|\$(\d+)/i);
-    const maxPrice = priceMatch ? parseInt(priceMatch[1] || priceMatch[2] || priceMatch[3]) : 0;
-    
-    // Basic brand detection
-    const commonBrands = ['nike', 'adidas', 'apple', 'samsung', 'sony', 'hp', 'dell', 'zara', 'h&m'];
-    const detectedBrand = commonBrands.find(brand => query.toLowerCase().includes(brand)) || "";
-    
+    const low = query.toLowerCase();
+    const words = low.split(/\s+/).filter(word => word.length > 2);
+    const amount = (text) => parseInt(text.replace(/,/g, ''), 10);
+
+    const priceRange = { min: 0, max: 0 };
+    const between = low.match(/between\s*(?:rs\.?|inr|₹|\$)?\s*(\d[\d,]*)\s*(?:and|-|to)\s*(?:rs\.?|inr|₹|\$)?\s*(\d[\d,]*)/);
+    const under = low.match(/(?:under|below|less than|within|up ?to|max(?:imum)?|budget(?: of)?|<)\s*(?:rs\.?|inr|₹|\$)?\s*(\d[\d,]*)/);
+    const over = low.match(/(?:over|above|more than|min(?:imum)?|>)\s*(?:rs\.?|inr|₹|\$)?\s*(\d[\d,]*)/);
+    if (between) {
+      priceRange.min = amount(between[1]);
+      priceRange.max = amount(between[2]);
+    } else {
+      if (under) priceRange.max = amount(under[1]);
+      if (over) priceRange.min = amount(over[1]);
+    }
+
+    const commonBrands = ['nike', 'adidas', 'h&m', 'zara', 'biba', 'libas', 'vero moda', 'mango', 'levis', 'roadster', 'anouk', 'sassafras'];
+    const brand = commonBrands.find(b => vocab.wordMatch(low, b)) || '';
+    const garment = vocab.GARMENT_TYPES.find(type => vocab.wordMatch(low, type) || vocab.wordMatch(low, `${type}s`)) || '';
+
     return {
-      category: "",
-      subcategory: "",
-      features: words.filter(word => !['for', 'the', 'and', 'with', 'under', 'below'].includes(word)),
-      priceRange: { min: 0, max: maxPrice },
-      brand: detectedBrand,
+      category: garment ? 'clothing' : '',
+      subcategory: garment,
+      features: vocab.coloursIn([low]),
+      priceRange,
+      brand,
       useCases: [],
-      occasions: [],
-      targetAudience: [],
+      occasions: vocab.normaliseOccasions([low]),
+      targetAudience: vocab.normaliseAudience([low]),
       keywords: words,
-      intent: "buy"
+      intent: 'buy',
+      parser: 'rules'
     };
   }
 }

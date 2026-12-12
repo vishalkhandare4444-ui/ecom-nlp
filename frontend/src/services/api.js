@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'localhost:3001/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
 // Debug logging
 console.log('🔍 API Configuration:');
@@ -20,6 +20,18 @@ export const searchAPI = {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ query }),
+    });
+    return response.json();
+  },
+
+  // RAG shopping assistant
+  askAssistant: async (question, history = []) => {
+    const response = await fetch(`${API_BASE_URL}/assistant`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ question, history }),
     });
     return response.json();
   },
