@@ -29,7 +29,7 @@ const quantile = (xs, q) => {
 const systems = {
   'Filters only (smart-search, bugs fixed)': async (query, parsed) => {
     const docs = await Product.find(buildSearchQuery(parsed)).sort({ rating: -1, reviewCount: -1 }).limit(K).lean();
-    return docs.map((d) => d.sku);
+    return docs.map((d) => String(d._id));
   },
   'Vector search only (HNSW)': async (query, parsed) => {
     const { products } = await retrieve(query, parsed, { n: K, useFilters: false, minScore: 0 });
@@ -41,43 +41,43 @@ const systems = {
   }
 };
 
-function scoreRanking(skus, relevantSet, bySku, criteria) {
-  const hits = skus.map((sku) => relevantSet.has(sku));
+function scoreRanking(ids, relevantSet, byId, criteria) {
+  const hits = ids.map((id) => relevantSet.has(id));
   const firstHit = hits.indexOf(true);
   const overBudget = criteria.max_price
-    ? skus.filter((sku) => bySku.get(sku)?.price > criteria.max_price).length
+    ? ids.filter((id) => byId.get(id)?.price > criteria.max_price).length
     : null;
   return {
     precision: hits.filter(Boolean).length / Math.min(K, relevantSet.size),
     hit1: hits[0] ? 1 : 0,
     rr: firstHit >= 0 ? 1 / (firstHit + 1) : 0,
-    returned: skus.length,
+    returned: ids.length,
     overBudget
   };
 }
 
 async function main() {
   await mongoose.connect(process.env.MONGODB_URI);
-  const catalog = await Product.find({ sku: { $exists: true } }).lean();
-  const bySku = new Map(catalog.map((p) => [p.sku, p]));
+  const catalog = await Product.find({}).lean();
+  const byId = new Map(catalog.map((p) => [String(p._id), p]));
   const parsers = new Set();
   const perQuery = [];
   const totals = Object.fromEntries(Object.keys(systems).map((name) => [name, []]));
   const hybridLatency = [];
 
   for (const { query, criteria } of queries) {
-    const relevant = new Set(catalog.filter((p) => isRelevant(p, criteria)).map((p) => p.sku));
+    const relevant = new Set(catalog.filter((p) => isRelevant(p, criteria)).map((p) => String(p._id)));
     const parsed = await nlpService.parseQuery(query);
     parsers.add(parsed.parser);
     const row = { query, relevant: relevant.size, parser: parsed.parser };
     for (const [name, run] of Object.entries(systems)) {
       const started = process.hrtime.bigint();
-      const skus = await run(query, parsed);
+      const ids = await run(query, parsed);
       const ms = Number(process.hrtime.bigint() - started) / 1e6;
       if (name.startsWith('Hybrid')) hybridLatency.push(ms);
-      const score = scoreRanking(skus, relevant, bySku, criteria);
+      const score = scoreRanking(ids, relevant, byId, criteria);
       totals[name].push(score);
-      row[name] = { ...score, top: skus.slice(0, 3).map((s) => bySku.get(s)?.name) };
+      row[name] = { ...score, top: ids.slice(0, 3).map((s) => byId.get(s)?.name) };
     }
     perQuery.push(row);
   }
@@ -89,9 +89,9 @@ async function main() {
     for (const query of impossible) {
       const parsed = await nlpService.parseQuery(query);
       const started = process.hrtime.bigint();
-      const skus = await run(query, parsed);
+      const ids = await run(query, parsed);
       if (name.startsWith('Hybrid')) hybridLatency.push(Number(process.hrtime.bigint() - started) / 1e6);
-      if (skus.length === 0) correct += 1;
+      if (ids.length === 0) correct += 1;
     }
     noAnswer[name] = correct / impossible.length;
   }

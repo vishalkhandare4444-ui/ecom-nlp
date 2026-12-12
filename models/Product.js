@@ -1,8 +1,8 @@
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema({
-  // Stable catalog id (the Myntra product id). The vector index, the RAG
-  // citations and the evaluation all refer to products by sku.
+  // Optional id from the source catalog (the Myntra product id for products
+  // loaded by scripts/seedCatalog.js). The app itself keys products by _id.
   sku: {
     type: String,
     index: true,

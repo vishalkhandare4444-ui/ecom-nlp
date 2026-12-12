@@ -25,7 +25,7 @@ async function vectorSearch(question, k, allowedIds) {
     throw new Error(`Embedding service returned ${response.status}`);
   }
   const data = await response.json();
-  return data.results; // [{ id: sku, score }]
+  return data.results; // [{ id: Mongo _id string, score }]
 }
 
 // Turn a parsed query (Gemini or rule-based) into the hard constraints we filter on.
@@ -69,7 +69,7 @@ function hasConstraints(c) {
 
 function toSnippet(product, score) {
   return {
-    id: product.sku,
+    id: String(product._id),
     _id: product._id,
     score,
     name: product.name,
@@ -104,8 +104,8 @@ async function retrieve(question, parsed, { k = 20, n = 8, useFilters = true, mi
     if (constraints.garment) levels.push({ label: 'category', opts: { dropOccasion: true, dropGarment: true } });
     for (const level of levels) {
       if (level.label) relaxed.push(level.label);
-      const rows = await Product.find(mongoFilter(constraints, level.opts)).select('sku').lean();
-      allowedIds = rows.map((row) => row.sku).filter(Boolean);
+      const rows = await Product.find(mongoFilter(constraints, level.opts)).select('_id').lean();
+      allowedIds = rows.map((row) => String(row._id));
       if (allowedIds.length >= MIN_RESULTS) break;
     }
     if (relaxed.length) {
@@ -121,11 +121,12 @@ async function retrieve(question, parsed, { k = 20, n = 8, useFilters = true, mi
     return { products: [], relaxed, constraints, outOfCatalog: hits.length > 0 };
   }
   const top = hits.slice(0, n);
-  const docs = await Product.find({ sku: { $in: top.map((h) => h.id) } }).lean();
-  const bySku = new Map(docs.map((doc) => [doc.sku, doc]));
+  const docs = await Product.find({ _id: { $in: top.map((h) => h.id) } }).lean();
+  const byId = new Map(docs.map((doc) => [String(doc._id), doc]));
+  // A product deleted since the index was built is skipped rather than shown.
   const products = top
-    .filter((hit) => bySku.has(hit.id))
-    .map((hit) => toSnippet(bySku.get(hit.id), hit.score));
+    .filter((hit) => byId.has(hit.id))
+    .map((hit) => toSnippet(byId.get(hit.id), hit.score));
 
   return { products, relaxed, constraints };
 }

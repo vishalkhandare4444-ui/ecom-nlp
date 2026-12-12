@@ -16,8 +16,8 @@ state = {}
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     state["model"] = load_model()
-    state["index"], state["skus"], state["meta"] = load_index()
-    state["label_of"] = {sku: label for label, sku in enumerate(state["skus"])}
+    state["index"], state["ids"], state["meta"] = load_index()
+    state["label_of"] = {product_id: label for label, product_id in enumerate(state["ids"])}
     yield
     state.clear()
 
@@ -50,7 +50,7 @@ def search(req: SearchRequest):
         raise HTTPException(503, "index not loaded")
     query_vector = embed_query(state["model"], req.query)
     if req.allowed_ids is None:
-        k = min(req.k, len(state["skus"]))
+        k = min(req.k, len(state["ids"]))
         labels, distances = state["index"].knn_query(query_vector, k=k)
     else:
         allowed = {state["label_of"][i] for i in req.allowed_ids if i in state["label_of"]}
@@ -62,7 +62,7 @@ def search(req: SearchRequest):
         )
     # hnswlib's cosine space returns distance = 1 - cosine similarity.
     results = [
-        {"id": state["skus"][int(label)], "score": round(1.0 - float(dist), 4)}
+        {"id": state["ids"][int(label)], "score": round(1.0 - float(dist), 4)}
         for label, dist in zip(labels[0], distances[0])
     ]
     return {"results": results}

@@ -33,12 +33,12 @@ Question ─► POST /api/assistant (Express)
 
 | Piece | Where |
 |---|---|
-| Catalog build (2 public Myntra datasets → 3,553 products) | `embedding-service/prepare_catalog.py` → `data/catalog.json` |
-| Embeddings (`BAAI/bge-small-en-v1.5`, 384-dim) + HNSW index (hnswlib, M=16, ef_construction=200, ef=64) | `embedding-service/build_index.py`, `embedding-service/app.py` |
+| Product data: whatever is in MongoDB's `products` collection. Optional demo data: 3,553 real Myntra products | `npm run seed:catalog` (from `data/catalog.json`, built by `embedding-service/prepare_catalog.py`) |
+| Embeddings (`BAAI/bge-small-en-v1.5`, 384-dim) + HNSW index (hnswlib, M=16, ef_construction=200, ef=64), built from the MongoDB products and keyed by `_id` | `embedding-service/build_index.py`, `embedding-service/app.py` |
 | Hybrid retrieval | `services/retrieval.js` |
 | Prompt, generation, groundedness guard, retry + fallback | `services/ragPrompt.js`, `services/assistant.js` |
 | API | `POST /api/assistant` in `routes/assistant.js` |
-| Chat panel | `frontend/src/components/ShoppingAssistant.js` |
+| UI | The existing search bar (`frontend/src/pages/Home.js`) calls `/api/assistant`, shows the answer above the existing product grid, and falls back to smart-search if the assistant is down |
 | Evaluation | `eval/rag_eval.js`, `eval/queries.json`, `eval/relevance.js` → `eval/results.md` |
 | Unit tests | `test/assistant.test.js` (`npm test`) |
 
@@ -52,7 +52,7 @@ From [`eval/results.md`](eval/results.md): 50 shopping queries plus 6 the catalo
 | Vector search only (HNSW) | 66.5% | 72.0% | 65.4% | 0.0% |
 | **Hybrid (filters + HNSW)** | **93.5%** | **98.0%** | **0.0%** | **100.0%** |
 
-Hybrid retrieval takes a median of 20 ms (p95 25 ms) on a laptop CPU with local MongoDB. Pure vector search ranks well on meaning but ignores budgets: 65% of its results for queries with a budget were over it. Filters alone respect budgets but can't rank by meaning.
+Hybrid retrieval takes a median of 23 ms (p95 26 ms) on a laptop CPU with local MongoDB. Pure vector search ranks well on meaning but ignores budgets: 65% of its results for queries with a budget were over it. Filters alone respect budgets but can't rank by meaning.
 
 **Limitations, stated plainly:**
 - These numbers use the rule-based query parser. Set `GEMINI_API_KEY` and run `npm run eval` to measure Gemini parsing, answer groundedness and end-to-end latency, which this run did not cover.
@@ -70,20 +70,21 @@ docker run -d --name ecom-nlp-mongo -p 27017:27017 mongo:7
 # 2. Config
 cp config.env.example config.env        # add GEMINI_API_KEY for written answers
 
-# 3. Catalog, index and embedding service (Python 3.12+, uv)
+# 3. Products in MongoDB: use your existing data, or load the Myntra demo catalog
+npm install
+npm run seed:catalog                    # optional: replaces the products collection
+
+# 4. Vector index from MongoDB + embedding service (Python 3.12+, uv)
 cd embedding-service
 uv sync
-uv run python prepare_catalog.py        # optional: data/catalog.json is committed
-uv run python build_index.py            # ~10 s on a laptop CPU
+uv run python build_index.py            # reads MONGODB_URI from config.env; ~10 s for 3,500 products
 uv run uvicorn app:app --port 8001      # leave running
-cd ..
+cd ..                                   # re-run build_index.py after products change
 
-# 4. Backend
-npm install
-npm run seed:catalog
+# 5. Backend
 npm start                               # http://localhost:5000
 
-# 5. Frontend (another terminal)
+# 6. Frontend (another terminal)
 cd frontend && npm install && npm start
 
 # Evaluation and tests
@@ -97,7 +98,7 @@ curl -X POST http://localhost:5000/api/assistant \
   -d '{"question": "blue jeans for women under 1200"}'
 ```
 
-The response includes `answer`, the cited `products`, `retrieved_ids`, `dropped_ids` (hallucinated ids the guard removed), `relaxed_filters`, `fallback` and `latency_ms`. Send `history` (the last few `{role, content}` turns) and follow-ups like "show cheaper ones" are rewritten into a standalone query first.
+The response includes `answer`, the cited `products`, `results` (all retrieved products, cited first), `retrieved_ids`, `dropped_ids` (hallucinated ids the guard removed), `relaxed_filters`, `fallback` and `latency_ms`. Send `history` (the last few `{role, content}` turns) and follow-ups like "show cheaper ones" are rewritten into a standalone query first.
 
 ### Data
 

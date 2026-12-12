@@ -6,10 +6,12 @@ from pathlib import Path
 
 import hnswlib
 import numpy as np
+from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
 
 SERVICE_DIR = Path(__file__).resolve().parent
-CATALOG_PATH = SERVICE_DIR.parent / "data" / "catalog.json"
+# Same config file as the Node backend, so both read the same MongoDB.
+load_dotenv(SERVICE_DIR.parent / "config.env")
 INDEX_DIR = Path(os.environ.get("INDEX_DIR", SERVICE_DIR / "index"))
 
 MODEL_NAME = os.environ.get("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
@@ -53,14 +55,15 @@ def embed_query(model: SentenceTransformer, query: str) -> np.ndarray:
 
 
 def index_paths():
-    return INDEX_DIR / "products.hnsw", INDEX_DIR / "skus.json", INDEX_DIR / "meta.json"
+    return INDEX_DIR / "products.hnsw", INDEX_DIR / "ids.json", INDEX_DIR / "meta.json"
 
 
 def load_index():
-    index_file, skus_file, meta_file = index_paths()
+    """Returns the HNSW index, the Mongo _id (as a string) for each label, and metadata."""
+    index_file, ids_file, meta_file = index_paths()
     meta = json.loads(meta_file.read_text())
     index = hnswlib.Index(space="cosine", dim=meta["dim"])
     index.load_index(str(index_file), max_elements=meta["count"])
     index.set_ef(HNSW_EF_SEARCH)
-    skus = json.loads(skus_file.read_text())
-    return index, skus, meta
+    ids = json.loads(ids_file.read_text())
+    return index, ids, meta

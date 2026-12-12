@@ -78,7 +78,7 @@ async function ask(question, history = []) {
   };
 
   if (!retrieved.length) {
-    return { ...base, answer: NO_MATCH_ANSWER, products: [], cited_ids: [], dropped_ids: [],
+    return { ...base, answer: NO_MATCH_ANSWER, products: [], results: [], cited_ids: [], dropped_ids: [],
       fallback: false, latency_ms: Date.now() - started };
   }
 
@@ -88,7 +88,7 @@ async function ask(question, history = []) {
   } catch (error) {
     console.error('Assistant generation failed, returning closest matches:', error.message);
     return { ...base, answer: 'Here are the closest matches I found:', products: retrieved.slice(0, 4),
-      cited_ids: [], dropped_ids: [], fallback: true, latency_ms: Date.now() - started };
+      results: retrieved, cited_ids: [], dropped_ids: [], fallback: true, latency_ms: Date.now() - started };
   }
 
   const guarded = applyGroundednessGuard(answer, retrievedIds);
@@ -97,8 +97,10 @@ async function ask(question, history = []) {
   }
   const byId = new Map(retrieved.map((p) => [p.id, p]));
   const products = guarded.kept.map((id) => byId.get(id));
+  // Full ranked list for a product grid: recommended products first, then the rest.
+  const results = [...products, ...retrieved.filter((p) => !guarded.kept.includes(p.id))];
 
-  return { ...base, answer: guarded.answer, products, cited_ids: guarded.cited,
+  return { ...base, answer: guarded.answer, products, results, cited_ids: guarded.cited,
     dropped_ids: guarded.dropped, fallback: false, latency_ms: Date.now() - started };
 }
 
