@@ -3,9 +3,9 @@ const assistant = require('../services/assistant');
 
 const router = express.Router();
 
-// POST /api/assistant  { question, history?: [{ role, content }] }
+// POST /api/assistant  { question, history?: [{ role, content }], limit?: 8-48 }
 router.post('/', async (req, res) => {
-  const { question, history } = req.body || {};
+  const { question, history, limit } = req.body || {};
   if (!question || typeof question !== 'string' || !question.trim()) {
     return res.status(400).json({
       error: 'question is required',
@@ -22,7 +22,7 @@ router.post('/', async (req, res) => {
     : [];
 
   try {
-    res.json(await assistant.ask(question.trim(), turns));
+    res.json(await assistant.ask(question.trim(), turns, { limit }));
   } catch (error) {
     console.error('❌ Assistant error:', error);
     res.status(502).json({

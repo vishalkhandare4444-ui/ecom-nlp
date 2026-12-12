@@ -52,8 +52,12 @@ const Slider = () => {
             <InfoContainer>
               <Title>{data.title}</Title>
               <br />
-              <Discount>{data.discount}% Discount</Discount>
-              <br />
+              {data.discount ? (
+                <>
+                  <Discount>{data.discount}% Discount</Discount>
+                  <br />
+                </>
+              ) : null}
               <ShopButton>SHOP NOW</ShopButton>
             </InfoContainer>
           </Slide>

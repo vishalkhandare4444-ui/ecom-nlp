@@ -7,7 +7,8 @@ import { useCartStore } from "../stores/cartStore";
 
 const USE_DUMMY = process.env.REACT_APP_USE_DUMMY === "true";
 
-const dummy = (path, params) => USE_DUMMY && getDummyResponse(path, params);
+// undefined (not false) when dummy mode is off, so `dummy(...) ?? get(...)` calls the API.
+const dummy = (path, params) => (USE_DUMMY ? getDummyResponse(path, params) : undefined);
 
 export const useAuth = () => {
   const { user, setUser } = useAuthStore();
@@ -82,6 +83,7 @@ export const useUser = (userId) => {
 const toProductsResponse = (d) => ({
   data: Array.isArray(d?.data) ? d.data : [],
   totalPage: Number(d?.totalPage) || 0,
+  answer: typeof d?.answer === "string" ? d.answer : "",
 });
 
 export const useProducts = (params) =>

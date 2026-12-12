@@ -10,8 +10,14 @@ const AnalysisSchema = new mongoose.Schema({
 });
 const AnalyisModel = mongoose.model('analysis', AnalysisSchema);
 
+// A fresh database has no analytics document yet: create it on first use, and
+// make sure every counter exists (Mongoose drops empty objects when saving).
 const showAnalysis = async ()=>{
-    const data = await AnalyisModel.findOne({});
+    const data = (await AnalyisModel.findOne({})) || new AnalyisModel({ visited: 0 })
+    for (const key of ['search', 'brand', 'category', 'color']) {
+        if (!data[key]) data[key] = {}
+    }
+    if (data.isNew) await data.save()
     return data
 }
 

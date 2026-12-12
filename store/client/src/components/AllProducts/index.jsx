@@ -8,6 +8,20 @@ import NoDataFound from "../../util/NoDataFound";
 import { Loader } from "../../util/loader";
 import { CustomPagination, Footer, Header, MainContainer } from "./styles";
 
+// The search assistant's answer cites products as [<id>]; show their names instead.
+const SearchAnswer = ({ text, products }) => {
+  const names = new Map(products.map((p) => [String(p._id), p.name]));
+  const parts = text.split(/(\[[A-Za-z0-9_-]{4,}\])/g).map((part, i) => {
+    const id = part.match(/^\[([A-Za-z0-9_-]{4,})\]$/);
+    return id && names.has(id[1]) ? <strong key={i}>{names.get(id[1])}</strong> : part;
+  });
+  return (
+    <div style={{ margin: "0 16px 16px", padding: "12px 16px", borderLeft: "4px solid teal", background: "#f0fafa", borderRadius: 6, lineHeight: 1.5 }}>
+      {parts}
+    </div>
+  );
+};
+
 const AllProducts = () => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -36,7 +50,7 @@ const AllProducts = () => {
   };
 
   const { data = {}, isLoading, refetch } = useProducts(params);
-  const { data: products = [], totalPage = 0 } = data;
+  const { data: products = [], totalPage = 0, answer = "" } = data;
 
   const paginationFn = (p) => (typeof p === "number" ? setPageNo(p) : refetch());
 
@@ -73,6 +87,7 @@ const AllProducts = () => {
           />
         </Layout.Sider>
         <Layout.Content>
+          {answer && !isLoading && pageNo === 1 ? <SearchAnswer text={answer} products={products} /> : null}
           {isLoading ? (
             <Loader />
           ) : products.length ? (

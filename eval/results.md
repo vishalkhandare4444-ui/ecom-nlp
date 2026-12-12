@@ -7,10 +7,10 @@ Run on 2026-12-12 with `npm run eval`. Catalog: 14223 real Myntra products. Embe
 | System | Precision@8 | Hit@1 | MRR | Results over budget | Correct "nothing fits" (12 impossible queries) |
 |---|---|---|---|---|---|
 | Filters only (smart-search, bugs fixed) | 59.8% | 58.0% | 0.663 | 0.0% | 75.0% |
-| Vector search only (HNSW) | 68.8% | 76.0% | 0.790 | 82.1% | 0.0% |
+| Vector search only (HNSW) | 68.5% | 76.0% | 0.790 | 82.1% | 0.0% |
 | Hybrid (filters + HNSW) | 94.2% | 98.0% | 0.983 | 0.0% | 83.3% |
 
-Hybrid retrieval latency (parse + filter + HNSW + load): median 25 ms, p95 41 ms (local MongoDB, CPU embeddings).
+Hybrid retrieval latency (parse + filter + HNSW + load): median 27 ms, p95 43 ms (local MongoDB, CPU embeddings).
 
 - **Precision@8**: relevant products in the top 8, divided by min(8, number of relevant products in the catalog).
 - **Relevant** means the product meets every criterion of the query (type, audience, colour, budget, occasion, keywords), checked against catalog fields by `eval/relevance.js`, which shares no code with the retrieval service.

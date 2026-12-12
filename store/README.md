@@ -1,69 +1,35 @@
-# E-commerce Backend
+# VShop / FastWeb storefront
 
-Node API + React client + Python NLP service (semantic search) + Milvus. One repo, one git.
+The storefront (Express backend + React client: catalog, filters, cart, cookie auth, admin panel, Stripe checkout) is **Vaibhav Khandare's [ecommerce](https://github.com/VaibhavKhandare/ecommerce) project**, copied here with permission. The first commit that adds this folder is the unchanged copy; everything after it is the integration with the search in the parent folder.
 
-## Ports
+## What changed from the original
 
-| Service        | Default port | Env / note                    |
-|----------------|-------------:|-------------------------------|
-| React client   | 3000         | `npm start`                   |
-| Node API       | 4000         | `PORT` in `config.env`        |
-| NLP service    | 8000         | `PORT` in `nlp-service/.env`  |
-| Milvus         | 19530        | `MILVUS_URI` in nlp-service   |
+- **Search:** the search box used a separate gRPC service backed by Milvus. It now calls the hybrid search in the parent folder (`POST /api/assistant`: MongoDB filters on budget, colour, type, audience and occasion, then HNSW ranking). The sidebar filters still apply on top. If that service is down it falls back to plain vector search, then to the original name/brand match. See `searchClient.js` and `semanticSearch` in `index.js`.
+- **Answer above results:** when the search API has a Gemini key, its one-paragraph answer (product names, not ids) is shown above the first page of results.
+- **Similar products** use the same HNSW index through the embedding service.
+- **Bug fixes:**
+  - `client/src/api/hooks.js`: with dummy mode off, `USE_DUMMY && …` returned `false`, and `false ?? get(...)` never called the API, so products, the slider and categories never loaded.
+  - `db/Analysis/index.js`: a fresh database has no analytics document, which crashed the server on the first page visit and the first search. It's now created on first use, and analytics errors are logged instead of crashing the process.
+  - Search counts were read from the category counter.
+- **Optional Stripe:** without `STRIPE_PRIVATE_KEY`, checkout and the admin balance return a "not configured" message instead of crashing at startup.
+- **Removed:** the gRPC client, `proto/`, the Milvus NLP service and `scripts/seedFashion.js`. Products now come from `npm run seed:catalog` in the parent folder, which writes the fields this store reads (`images`, `items`).
+- **Home page:** `npm run seed:home` fills the slider and "TRENDING" tiles with real catalog photos, linking to searches. Slides show no discount, because the data has none.
 
-## 1. Backend (Node)
+Products added or edited in the admin panel reach search after the next `embedding-service/build_index.py` run. Deleted ones disappear at once.
 
-- Create `config.env` in backend root with at least:
-  - `DATABASE` – MongoDB connection string
-  - `STRIPE_PRIVATE_KEY` – Stripe secret key
-  - `SERVER_URL` – e.g. `http://localhost:4000`
-  - `JWT_SECRET` – secret for JWT signing (required in production)
-  - `FRONTEND_URL` – CORS origin (default `http://localhost:3000`; use your frontend URL in production)
-  - Optional: `PORT` (default 4000), `NLP_SERVICE_URL` (default `http://localhost:8000`)
-- From backend root:
-  ```bash
-  npm install
-  npm start
-  ```
-- API: **http://localhost:4000**
+## Run it
 
-## 2. Client (React)
+Start MongoDB, the embedding service and the search API first (see the parent README), then:
 
-- From `client/`:
-  ```bash
-  npm install
-  npm start
-  ```
-- App: **http://localhost:3000**
-- **Frontend-only (no backend):** Set `REACT_APP_USE_DUMMY=true` before build. The app will use built-in dummy data (slider, categories, 6 products). Set `REACT_APP_API_URL` to your API URL when using a backend.
+```bash
+cp config.env.example config.env     # set JWT_SECRET; DATABASE must match MONGODB_URI in ../config.env
+npm install
+npm run seed:home
+npm start                            # API on http://localhost:4000
 
-## 3. NLP service (Python)
+cd client
+npm install
+REACT_APP_API_URL=http://localhost:4000 npm start
+```
 
-- **Requires:** Python 3.10+, Milvus running (see below).
-- From `nlp-service/`:
-  ```bash
-  cp .env.example .env
-  # Edit .env: MILVUS_URI (default http://localhost:19530), PORT (default 8000)
-  python -m venv venv
-  source venv/bin/activate   # Windows: venv\Scripts\activate
-  pip install -r requirements.txt
-  python app.py
-  ```
-- Service: **http://localhost:8000** (or whatever `PORT` in `.env`).  
-- Endpoints: `GET /health`, `GET /search?q=...`, `POST /index`, etc.
-
-## 4. Milvus (vector DB for semantic search)
-
-- No persistence needed; index is rebuilt when you reindex (e.g. `POST /search/reindex` from the API). Run with Docker:
-  ```bash
-  docker run -d -p 19530:19530 milvusdb/milvus:latest
-  ```
-- Milvus: **localhost:19530**. NLP service connects via `MILVUS_URI` in `.env`. After backend is up, call reindex once to fill the index.
-
-## Run order
-
-1. Start Milvus: `docker run -d -p 19530:19530 milvusdb/milvus:latest`
-2. Start NLP service (`cd nlp-service`, venv, `python app.py`).
-3. Start Node backend (`npm start` from backend root).
-4. Reindex once (e.g. `POST http://localhost:4000/search/reindex` or use your app’s reindex flow).
-5. Start client (`cd client && npm start`).
+Set `FRONTEND_URL` in `config.env` to the client's address (default `http://localhost:3000`) so cookies and CORS work.

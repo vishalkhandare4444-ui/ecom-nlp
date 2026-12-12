@@ -2,6 +2,8 @@
 
 A Node.js backend service that provides natural language product search using Google's Gemini AI and MongoDB, plus a **RAG shopping assistant** over 14,223 real Myntra fashion products.
 
+The full storefront in [`store/`](store/) (catalog, filters, cart, login, admin, Stripe checkout) is Vaibhav Khandare's [ecommerce](https://github.com/VaibhavKhandare/ecommerce) project, used with permission. Its search box now runs on the hybrid search below; [`store/README.md`](store/README.md) lists what changed.
+
 ## Features
 
 - 💬 **RAG Shopping Assistant**: hybrid retrieval (MongoDB filters + HNSW vector search) with grounded Gemini answers ([details](#rag-shopping-assistant))
@@ -38,7 +40,7 @@ Question ─► POST /api/assistant (Express)
 | Hybrid retrieval | `services/retrieval.js` |
 | Prompt, generation, groundedness guard, retry + fallback | `services/ragPrompt.js`, `services/assistant.js` |
 | API | `POST /api/assistant` in `routes/assistant.js` |
-| UI | The existing search bar (`frontend/src/pages/Home.js`) calls `/api/assistant`, shows the answer above the existing product grid, and falls back to smart-search if the assistant is down |
+| UI | The storefront in `store/` calls `/api/assistant` from its search box (`store/searchClient.js`) and shows the answer above its product grid. The simpler `frontend/` search page does the same. Both fall back to older search if the assistant is down |
 | Evaluation | `eval/rag_eval.js`, `eval/queries.json`, `eval/relevance.js` → `eval/results.md` |
 | Unit tests | `test/assistant.test.js` (`npm test`) |
 
@@ -49,10 +51,10 @@ From [`eval/results.md`](eval/results.md): 50 shopping queries plus 12 the catal
 | System | Precision@8 | Hit@1 | Results over budget | Correct "nothing fits" |
 |---|---|---|---|---|
 | Filters only (smart-search, bugs fixed) | 59.8% | 58.0% | 0.0% | 75.0% (9/12) |
-| Vector search only (HNSW) | 68.8% | 76.0% | 82.1% | 0.0% (0/12) |
+| Vector search only (HNSW) | 68.5% | 76.0% | 82.1% | 0.0% (0/12) |
 | **Hybrid (filters + HNSW)** | **94.2%** | **98.0%** | **0.0%** | **83.3% (10/12)** |
 
-Hybrid retrieval takes a median of 25 ms (p95 41 ms) on a laptop CPU with local MongoDB. Pure vector search ranks well on meaning but ignores budgets: 82% of its results for queries with a budget were over it. Filters alone respect budgets but can't rank by meaning.
+Hybrid retrieval takes a median of 27 ms (p95 43 ms) on a laptop CPU with local MongoDB. Pure vector search ranks well on meaning but ignores budgets: 82% of its results for queries with a budget were over it. Filters alone respect budgets but can't rank by meaning.
 
 **Limitations, stated plainly:**
 - These numbers use the rule-based query parser. Set `GEMINI_API_KEY` and run `npm run eval` to measure Gemini parsing, answer groundedness and end-to-end latency, which this run did not cover.
@@ -86,7 +88,11 @@ cd ..                                   # re-run build_index.py after products c
 # 5. Backend
 npm start                               # http://localhost:5000
 
-# 6. Frontend (another terminal)
+# 6. Storefront (other terminals): see store/README.md
+cd store && cp config.env.example config.env && npm install && npm run seed:home && npm start
+cd store/client && npm install && REACT_APP_API_URL=http://localhost:4000 npm start
+
+# Or the simple search page instead of the storefront
 cd frontend && npm install && npm start
 
 # Evaluation and tests

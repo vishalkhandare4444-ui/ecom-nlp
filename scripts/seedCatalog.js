@@ -17,7 +17,9 @@ async function main() {
   await mongoose.connect(process.env.MONGODB_URI);
   await Product.deleteMany({});
   await Product.syncIndexes();
-  const inserted = await Product.insertMany(catalog, { ordered: false });
+  // images/items are what the VShop storefront (store/) reads.
+  const docs = catalog.map((p) => ({ ...p, images: p.imageUrl ? [p.imageUrl] : [], items: 10 }));
+  const inserted = await Product.insertMany(docs, { ordered: false });
   console.log(`✅ Inserted ${inserted.length} catalog products`);
   await mongoose.connection.close();
 }

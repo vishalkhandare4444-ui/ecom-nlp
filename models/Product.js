@@ -83,6 +83,15 @@ const productSchema = new mongoose.Schema({
   imageUrl: {
     type: String,
     default: ''
+  },
+  // Fields the VShop storefront in store/ reads: image gallery and stock count.
+  images: {
+    type: [String],
+    default: undefined
+  },
+  items: {
+    type: Number,
+    min: 0
   }
 }, { 
   timestamps: true 

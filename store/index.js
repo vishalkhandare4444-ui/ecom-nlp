@@ -23,7 +23,7 @@ event.on('filter searched',(stringData)=>{
         let flag = false;
         if(stringData.search){
             flag = true
-            res.search[stringData.search] = res.category[stringData.search] ?  res.category[stringData.search]+1: 1;
+            res.search[stringData.search] = res.search[stringData.search] ?  res.search[stringData.search]+1: 1;
         }
         if(stringData.category){
             flag = true
@@ -49,7 +49,7 @@ event.on('filter searched',(stringData)=>{
         if(flag){
             increaseAnalysisData(res)
         };
-    })
+    }).catch((e) => console.error('Search analytics failed:', e.message))
 });
 
 
@@ -59,8 +59,9 @@ app.use(cors({ origin: FRONTEND_URL, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 
-const stripe = require('stripe')(process.env.STRIPE_PRIVATE_KEY)
-const nlpGrpc = require('./nlpGrpcClient')
+// Checkout needs a Stripe key; the rest of the store works without one.
+const stripe = process.env.STRIPE_PRIVATE_KEY ? require('stripe')(process.env.STRIPE_PRIVATE_KEY) : null
+const searchClient = require('./searchClient')
 
 app.get('/search/all/:key',async (req,res)=>{
     const data = show({key:req.params.key})
@@ -101,28 +102,44 @@ app.get('/search', async (req, res) => {
     res.send(data);
 })
 
+// Search box: hybrid retrieval from the ecom-nlp assistant (MongoDB filters on
+// budget, colour, type, audience and occasion + HNSW ranking). The sidebar
+// filters still apply on top. Falls back to plain vector search, then to the
+// original name/brand match, so search keeps working if a service is down.
 async function semanticSearch(q, pageNo = 1, limit = 20, key = {}) {
-    const query = (q || '').trim().toLowerCase();
+    const query = (q || '').trim();
     if (!query) return { data: [], pageNo: 1, totalPage: 0 };
     const pageNoInt = Math.max(1, parseInt(pageNo) || 1);
     const limitInt = Math.min(50, Math.max(1, parseInt(limit) || 20));
     const hasFilters = key.price || key.category || key.brand || key.color;
-    const requested = 64;
-    const results = await nlpGrpc.search(query, requested);
-    const scoreById = new Map((results || []).map((x) => [x.productId, x.score]));
-    const ids = (results || []).map((x) => x.productId).filter(Boolean);
-    let products = await showByIds(ids.length ? ids : []);
+
+    let ids = [];
+    let answer = '';
+    let engine = 'hybrid';
+    try {
+        const result = await searchClient.ask(query, 48);
+        ids = result.productIds;
+        answer = result.fallback ? '' : result.answer;
+    } catch (e) {
+        console.error('Hybrid search unavailable, using vector search:', e.message);
+        try {
+            ids = (await searchClient.search(query.toLowerCase(), 48)).map((x) => x.productId);
+            engine = 'vector';
+        } catch (e2) {
+            console.error('Vector search unavailable, using name match:', e2.message);
+            const page = await showPage({ key: { ...key, search: query } }, pageNoInt);
+            return { ...page, engine: 'keyword' };
+        }
+    }
+
+    const rank = new Map(ids.map((id, i) => [id, i]));
+    let products = await showByIds(ids);
     if (hasFilters) products = applyFiltersInMemory(products, key);
-    products.sort((a, b) => (scoreById.get(b._id.toString()) || 0) - (scoreById.get(a._id.toString()) || 0));
+    products.sort((a, b) => rank.get(a._id.toString()) - rank.get(b._id.toString()));
     const total = products.length;
     const start = (pageNoInt - 1) * limitInt;
-    const pageProducts = products.slice(start, start + limitInt);
-    const data = pageProducts.map((p) => {
-        const doc = p.toObject ? p.toObject() : { ...p };
-        doc.score = Math.round((scoreById.get(p._id.toString()) || 0) * 10000) / 10000;
-        return doc;
-    });
-    return { data, pageNo: pageNoInt, totalPage: total };
+    const data = products.slice(start, start + limitInt).map((p) => (p.toObject ? p.toObject() : { ...p }));
+    return { data, pageNo: pageNoInt, totalPage: total, answer, engine };
 }
 
 app.get('/search/semantic', async (req, res) => {
@@ -134,20 +151,14 @@ app.get('/search/semantic', async (req, res) => {
     }
 })
 
+// The vector index is built offline from MongoDB (embedding-service/build_index.py
+// in the parent folder). This only rebuilds the sidebar filter data.
 app.post('/search/reindex', async (req, res) => {
     try {
-        const products = await showAll({ key: {} });
-        const payload = products.map(p => ({
-            id: p._id.toString(),
-            name: p.name,
-            brand: p.brand,
-            description: p.description,
-        }));
-        const out = await nlpGrpc.index(payload);
         await buildAndSaveFilter();
-        res.send({ indexed: out.indexed });
+        res.send({ ok: true, note: 'Filters rebuilt. To refresh the vector index, run `uv run python build_index.py` in embedding-service/ and restart it.' });
     } catch (e) {
-        res.status(502).send({ error: 'Reindex failed', message: e.message });
+        res.status(500).send({ error: 'Filter rebuild failed', message: e.message });
     }
 })
 
@@ -164,7 +175,7 @@ app.get('/product/:id/similar', async (req, res) => {
         const preference = (req.query.preference || req.query.memory || '').trim();
         const text = [product.name, product.brand, product.description].filter(Boolean).join(' ');
         const q = preference ? `${preference} ${text}` : text;
-        const results = await nlpGrpc.search(q, 21);
+        const results = await searchClient.search(q, 21);
         const ids = (results || []).map((x) => x.productId).filter((id) => id !== product._id.toString()).slice(0, 20);
         const products = await showByIds(ids);
         const byId = new Map(products.map((p) => [p._id.toString(), p]));
@@ -233,7 +244,7 @@ app.get('/data/slider',async(req,res)=>{
     showAnalysis({}).then(res=>{
         res.visited= res?.visited ? res.visited +1 : 1;
         increaseAnalysisData(res);
-    })
+    }).catch((e) => console.error('Visit analytics failed:', e.message))
 });
 
 app.post('/data/slider/add', auth, adminAuth, async (req, res) => {
@@ -276,25 +287,14 @@ app.post('/data/category/remove', auth, adminAuth, async (req, res) => {
     res.send(data);
 });
 
-async function indexProducts(products) {
-    if (!products.length) return;
-    const payload = products.map((p) => ({
-        id: (p._id || p.id).toString(),
-        name: p.name || '',
-        brand: p.brand || '',
-        description: p.description || '',
-    }));
-    try {
-        await nlpGrpc.index(payload);
-    } catch (_) {}
+// Products added or edited in the admin panel reach the vector index on the next
+// build_index.py run; deleted ones are skipped at once because search looks
+// products up by id.
+function indexProducts(products) {
+    if (products.length) console.log(`${products.length} product(s) changed: re-run embedding-service/build_index.py to include them in search`);
 }
 
-async function deleteFromIndex(productIds) {
-    if (!productIds.length) return;
-    try {
-        await nlpGrpc.deleteFromIndex(productIds);
-    } catch (_) {}
-}
+function deleteFromIndex() {}
 
 app.post('/data/product/add', auth, adminAuth, async (req, res) => {
     const data = await addProduct(req.body);
@@ -361,6 +361,7 @@ app.get('/buy/all', auth, adminAuth, async (req, res) => {
 });
 
 app.get('/buy/balance', auth, adminAuth, async (req, res) => {
+    if (!stripe) return res.send({ error: 'Stripe is not configured (set STRIPE_PRIVATE_KEY)' });
     res.send(await stripe.balance.retrieve());
 });
 
@@ -371,6 +372,7 @@ app.post('/buy/add', auth, async (req, res) => {
 });
 
 app.post('/buy/checkout',async(req,res)=>{
+    if (!stripe) return res.send({ error: 'Checkout is not configured (set STRIPE_PRIVATE_KEY)' });
     try {
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],

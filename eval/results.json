@@ -18,7 +18,7 @@
       "noAnswer": 0.75
     },
     "Vector search only (HNSW)": {
-      "precisionAt8": 0.6875,
+      "precisionAt8": 0.685,
       "hitAt1": 0.76,
       "mrr": 0.7905,
       "overBudgetShare": 0.8214285714285714,
@@ -33,8 +33,8 @@
     }
   },
   "hybridRetrievalLatencyMs": {
-    "median": 25.340167,
-    "p95": 40.95925
+    "median": 26.755875,
+    "p95": 42.953958
   },
   "generation": null,
   "perQuery": [
@@ -1199,15 +1199,15 @@
         ]
       },
       "Vector search only (HNSW)": {
-        "precision": 0.75,
+        "precision": 0.625,
         "hit1": 1,
         "rr": 1,
         "returned": 8,
         "overBudget": null,
         "top": [
           "Ahalyaa Women Peach-Coloured Floral Printed Regular Sequinned Kurta with Palazzos & With Dupatta",
-          "Libas Women Peach-Coloured & Sea Green Floral Embroidery Straight Kurta Palazzos Dupatta",
-          "Indo Era Women Peach-Coloured Floral Embroidered Mirror Work Kurta with Trousers & Dupatta"
+          "Indo Era Women Peach-Coloured Floral Embroidered Mirror Work Kurta with Trousers & Dupatta",
+          "Yufta Women Peach-Colour Ethnic Motifs Block Print Cotton Kurta with Palazzos & Dupatta"
         ]
       },
       "Hybrid (filters + HNSW)": {

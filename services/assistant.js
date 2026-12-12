@@ -62,11 +62,14 @@ const NO_MATCH_ANSWER =
  * @param {string} question
  * @param {Array<{role: 'user'|'assistant', content: string}>} history last few turns, optional
  */
-async function ask(question, history = []) {
+async function ask(question, history = [], { limit = 8 } = {}) {
   const started = Date.now();
   const searchQuestion = await standaloneQuestion(question, history);
   const parsed = await nlpService.parseQuery(searchQuestion);
-  const { products: retrieved, relaxed } = await retrieve(searchQuestion, parsed);
+  // The answer is written from the top 8; `limit` only widens the ranked list
+  // returned in `results` (e.g. a full product grid page).
+  const n = Math.min(Math.max(8, Number(limit) || 8), 48);
+  const { products: retrieved, relaxed } = await retrieve(searchQuestion, parsed, { n, k: Math.max(20, n) });
   const retrievedIds = retrieved.map((p) => p.id);
 
   const base = {
@@ -84,14 +87,15 @@ async function ask(question, history = []) {
 
   let answer;
   try {
-    answer = await generate(buildAnswerPrompt(searchQuestion, retrieved));
+    answer = await generate(buildAnswerPrompt(searchQuestion, retrieved.slice(0, 8)));
   } catch (error) {
     console.error('Assistant generation failed, returning closest matches:', error.message);
     return { ...base, answer: 'Here are the closest matches I found:', products: retrieved.slice(0, 4),
       results: retrieved, cited_ids: [], dropped_ids: [], fallback: true, latency_ms: Date.now() - started };
   }
 
-  const guarded = applyGroundednessGuard(answer, retrievedIds);
+  // Only ids the model was shown count as grounded.
+  const guarded = applyGroundednessGuard(answer, retrievedIds.slice(0, 8));
   if (guarded.dropped.length) {
     console.warn(`⚠️  Hallucinated product ids dropped: ${guarded.dropped.join(', ')}`);
   }
