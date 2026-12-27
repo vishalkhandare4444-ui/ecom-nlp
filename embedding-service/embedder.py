@@ -44,7 +44,8 @@ def product_text(p: dict) -> str:
 
 def load_model(adapter: str | None = os.environ.get("LORA_ADAPTER")) -> SentenceTransformer:
     """The embedding model, with the LoRA adapter from finetune/ folded in if LORA_ADAPTER names its folder.
-    Rebuild the index after changing it: products and queries must be embedded by the same model."""
+    Rebuild the index after changing it: products and queries must be embedded by the same model.
+    Set RETRIEVAL_MIN_SCORE=0.557 for the Node backend too: the tuned model's scores are lower."""
     model = SentenceTransformer(MODEL_NAME)
     if adapter:
         from finetune.lora import load_from
