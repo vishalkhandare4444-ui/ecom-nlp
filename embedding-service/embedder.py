@@ -42,8 +42,15 @@ def product_text(p: dict) -> str:
     return ". ".join(part for part in parts if part)
 
 
-def load_model() -> SentenceTransformer:
-    return SentenceTransformer(MODEL_NAME)
+def load_model(adapter: str | None = os.environ.get("LORA_ADAPTER")) -> SentenceTransformer:
+    """The embedding model, with the LoRA adapter from finetune/ folded in if LORA_ADAPTER names its folder.
+    Rebuild the index after changing it: products and queries must be embedded by the same model."""
+    model = SentenceTransformer(MODEL_NAME)
+    if adapter:
+        from finetune.lora import load_from
+
+        load_from(model[0].auto_model, SERVICE_DIR / adapter, MODEL_NAME)
+    return model
 
 
 def embed_documents(model: SentenceTransformer, texts: list) -> np.ndarray:
