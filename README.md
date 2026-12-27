@@ -27,14 +27,28 @@ generated from the products, in 3 minutes on a MacBook. The adapter is 581 KB.
 
 No test query, or one asking for the same thing, is in the training data. With the price filter 17 queries got better and
 3 worse, one of them badly ("peach kurta with dupatta", 75% to 0%). Without it the change is tiny, because no embedding
-can follow "under 1000". The full search (filters on type, colour and audience too, 94.2%) has not been measured with the
-tuned model, so it is off by default. To use it, set `LORA_ADAPTER=finetune/adapter` and rebuild the index. Details:
-[results.md](embedding-service/finetune/results.md).
+can follow "under 1000".
+
+In the shop's full search (all filters, plus the score cutoff below which it says "nothing fits"):
+
+| Full search, 50 test queries | Cutoff | Precision@8 | Hit@1 | Correct "nothing fits" |
+|---|---|---|---|---|
+| Original | 0.62 | 93.9% | 98% | 10 of 12 |
+| Fine-tuned, cutoff not changed | 0.62 | 79.8% | 80% | 12 of 12 |
+| Fine-tuned | 0.557 | 94.7% | 94% | 12 of 12 |
+
+The tuned model gives lower scores, so the old cutoff throws away good answers. 0.557 is what 99% of the generated
+practice queries' best hits reach; the test queries were not used to choose it. With it, the full search is about as
+good as before: the filters already did most of the work. So the tuned model is off by default. To use it, set
+`LORA_ADAPTER=finetune/adapter` **and** `RETRIEVAL_MIN_SCORE=0.557`, then rebuild the index. The original scores 93.9%
+here and 94.2% in the main results, because this comparison searches exactly and reads the catalog without MongoDB.
+Details: [results.md](embedding-service/finetune/results.md).
 
 ```bash
 cd embedding-service
 uv run python finetune/train.py      # trains, writes finetune/adapter/
 uv run python finetune/compare.py    # loads it from disk and compares
+uv run python finetune/similarities.py /tmp/sims && node ../eval/full_search.js /tmp/sims   # the full search
 ```
 
 ## RAG Shopping Assistant
