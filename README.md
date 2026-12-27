@@ -14,6 +14,29 @@ The full storefront in [`store/`](store/) (catalog, filters, cart, login, admin,
 - 📦 **14,223 real Myntra fashion products** with images, colours, occasions and ratings (or the original 20 sample products via `npm run seed`)
 - 🎯 **Context-Aware Search** understanding intent, features, and use cases
 
+## Fine-tuning the embedding model (optional)
+
+[embedding-service/finetune/](embedding-service/finetune/) tunes `bge-small-en-v1.5` to this catalog with LoRA, written
+out in PyTorch in [lora.py](embedding-service/finetune/lora.py): 0.4% of the parameters are trained, on 12,000 queries
+generated from the products, in 3 minutes on a MacBook. The adapter is 581 KB.
+
+| 50 test queries, exact search | Precision@8, vectors only | Precision@8, with price filter |
+|---|---|---|
+| Original | 68.5% | 87.2% |
+| Fine-tuned | 69.0% | 92.5% |
+
+No test query, or one asking for the same thing, is in the training data. With the price filter 17 queries got better and
+3 worse, one of them badly ("peach kurta with dupatta", 75% to 0%). Without it the change is tiny, because no embedding
+can follow "under 1000". The full search (filters on type, colour and audience too, 94.2%) has not been measured with the
+tuned model, so it is off by default. To use it, set `LORA_ADAPTER=finetune/adapter` and rebuild the index. Details:
+[results.md](embedding-service/finetune/results.md).
+
+```bash
+cd embedding-service
+uv run python finetune/train.py      # trains, writes finetune/adapter/
+uv run python finetune/compare.py    # loads it from disk and compares
+```
+
 ## RAG Shopping Assistant
 
 Ask in plain language ("black kurta for women under ₹1500 for Diwali") and get an answer that recommends real products from the catalog, each cited by id, with no invented items.
